@@ -50,7 +50,13 @@ Details: [test report](13_Documentation/Test_Report.md), [performance notes](13_
 
 ## Dashboard
 
-Seven report pages built on the `rpt` views: [executive overview](14_GitHub_Portfolio/images/pbi_1_executive_overview.jpg), [sales and orders](14_GitHub_Portfolio/images/pbi_2_sales_orders.jpg), [pricing and margin](14_GitHub_Portfolio/images/pbi_3_pricing_margin.jpg), [construction](14_GitHub_Portfolio/images/pbi_4_construction.jpg), [vendors and purchasing](14_GitHub_Portfolio/images/pbi_5_vendors_purchasing.jpg), [inventory](14_GitHub_Portfolio/images/pbi_6_inventory.jpg), [customers and sales reps](14_GitHub_Portfolio/images/pbi_7_customers_sales_reps.jpg). The DAX measures are listed in [DAX_Measures.md](09_Power_BI/DAX_Measures.md).
+Seven report pages built on the `rpt` views (the executive overview is at the top of this page). The DAX measures are listed in [DAX_Measures.md](09_Power_BI/DAX_Measures.md).
+
+| | |
+|---|---|
+| <img src="14_GitHub_Portfolio/images/pbi_2_sales_orders.jpg" alt="Sales and orders" width="100%"><br>Sales and orders | <img src="14_GitHub_Portfolio/images/pbi_3_pricing_margin.jpg" alt="Pricing and margin" width="100%"><br>Pricing and margin |
+| <img src="14_GitHub_Portfolio/images/pbi_4_construction.jpg" alt="Construction" width="100%"><br>Construction | <img src="14_GitHub_Portfolio/images/pbi_5_vendors_purchasing.jpg" alt="Vendors and purchasing" width="100%"><br>Vendors and purchasing |
+| <img src="14_GitHub_Portfolio/images/pbi_6_inventory.jpg" alt="Inventory" width="100%"><br>Inventory | <img src="14_GitHub_Portfolio/images/pbi_7_customers_sales_reps.jpg" alt="Customers and sales reps" width="100%"><br>Customers and sales reps |
 
 To check the numbers, `11_Testing_and_Validation/03_Dashboard_KPI_Checks.sql` recomputes every KPI card for 2026 in SQL with the same rules as the measures. After the final rebuild and a full refresh, all 41 values matched the cards (for example revenue $440,012,540, 829 closings, 27.80% gross margin, 818 net orders, PO spend $186,920,763.28). The screenshots were taken from that refresh.
 
