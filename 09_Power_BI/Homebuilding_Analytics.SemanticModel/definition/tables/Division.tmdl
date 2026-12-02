@@ -1,0 +1,91 @@
+table Division
+	lineageTag: a83697b0-d02a-5b11-b37b-7a7d41f18275
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3da35c5-927d-5136-8fb5-42074def0f0d
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionCode
+		dataType: string
+		lineageTag: cdb3c5db-a9dd-56eb-bac3-8966a717810f
+		summarizeBy: none
+		sourceColumn: DivisionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionName
+		dataType: string
+		lineageTag: 1dbcc66a-0dcd-568e-8473-6cab9666e076
+		summarizeBy: none
+		sourceColumn: DivisionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: db437460-3c72-5583-a19c-03d04a9fccb9
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarketCity
+		dataType: string
+		lineageTag: ffa05c83-8fac-5935-ba6d-7a7aa10f458e
+		summarizeBy: none
+		sourceColumn: MarketCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: 8a556f7b-c998-5689-91a1-133605e13fe8
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeZone
+		dataType: string
+		lineageTag: e719cb7c-1ce8-50ea-9958-6fd0a5a5b1f3
+		summarizeBy: none
+		sourceColumn: TimeZone
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstablishedDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3cb344f0-11ff-5fc3-90ae-397308634110
+		summarizeBy: none
+		sourceColumn: EstablishedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsActive
+		dataType: boolean
+		lineageTag: c6e5b9bf-6341-53ab-b760-165d3522bdd2
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Division = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_Division"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

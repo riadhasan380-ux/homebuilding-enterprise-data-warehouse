@@ -1,0 +1,64 @@
+table 'Sale Profile'
+	lineageTag: 93323fdb-15ec-5e65-8a4c-896ef13f376b
+
+	column SaleProfileKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91b97b36-a2a0-56e6-b876-281bb3e68fac
+		summarizeBy: none
+		sourceColumn: SaleProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleType
+		dataType: string
+		lineageTag: 39b4ded0-fe51-5e8f-a433-f2a8c6f1fe38
+		summarizeBy: none
+		sourceColumn: SaleType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancingType
+		dataType: string
+		lineageTag: 6f3e3b1c-2bc2-5104-adff-56b086bd6428
+		summarizeBy: none
+		sourceColumn: FinancingType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancingGroup
+		dataType: string
+		lineageTag: 3798cc83-ce76-547f-b12b-d23eee1d08c2
+		summarizeBy: none
+		sourceColumn: FinancingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column RealtorFlag
+		dataType: string
+		lineageTag: 35050431-dbfb-5594-8996-ab3f39641f74
+		summarizeBy: none
+		sourceColumn: RealtorFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannel
+		dataType: string
+		lineageTag: 91c32b65-f2f9-575d-a87b-f4e755a53a34
+		summarizeBy: none
+		sourceColumn: SalesChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sale Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_SaleProfile"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

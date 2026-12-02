@@ -1,0 +1,18 @@
+-- 11_Testing_and_Validation/05_Concurrency_Test.sql, run in SSMS 22 on the laptop, 2026-12-02.
+-- SESSION 1 ran in one query window; SESSION 2 was started in a second window about 6 seconds later.
+
+=== Window 1 (SESSION 1)
+Session1
+Session 1: lock taken (sp_getapplock returned 0) at 2026-12-02 16:19:46.544
+Session1
+Session 1: lock released at 2026-12-02 16:20:31.560
+Completion time: 2026-12-02T16:20:31.6206280-06:00
+
+=== Window 2 (SESSION 2)
+Session2
+Session 2: blocked at 2026-12-02 16:19:53.053 with error 50200: Another pipeline run is in progress.
+
+MaxBatchIDBefore MaxBatchIDAfter
+7 7
+
+Completion time: 2026-12-02T16:19:53.1227985-06:00

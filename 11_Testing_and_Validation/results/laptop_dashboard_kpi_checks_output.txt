@@ -1,0 +1,49 @@
+-- 11_Testing_and_Validation/03_Dashboard_KPI_Checks.sql, run in SSMS 22 on the laptop, 2026-12-02. These values were compared with the Power BI cards after a full refresh.
+
+ReportYear DataAsOfKey PriorYearFrom PriorYearTo InventorySnapshotKey
+2026 20261130 20250101 20251130 20261130
+
+Page Kpi KpiValue
+1 Executive Overview Revenue $440,012,540.00
+1 Executive Overview Closings 829.00
+1 Executive Overview Gross Margin % 27.80%
+1 Executive Overview Net Orders 818.00
+1 Executive Overview Cancellation Rate 7.05%
+1 Executive Overview Backlog Units 267.00
+1 Executive Overview Revenue YoY % (scorecard total) 3.11%
+2 Sales & Orders Gross Orders 880.00
+2 Sales & Orders Cancellations 62.00
+2 Sales & Orders Net Orders 818.00
+2 Sales & Orders Net Orders YoY % 0.62%
+2 Sales & Orders Cancellation Rate 7.05%
+2 Sales & Orders Avg Days to Close 123.31
+3 Pricing & Margin Avg Closing Price $530,775.08
+3 Pricing & Margin Revenue per Sq Ft $221.20
+3 Pricing & Margin Cost per Sq Ft $159.71
+3 Pricing & Margin Gross Margin % 27.80%
+3 Pricing & Margin Incentive % 4.95%
+3 Pricing & Margin Options % of Base 6.23%
+4 Construction Avg Build Days 168.67
+4 Construction Milestones Completed 5,927.00
+4 Construction Avg Delay Days 5.06
+4 Construction Late Milestone % 49.74%
+4 Construction Cost Variance $1,476,629.47
+4 Construction Cost Variance % 0.53%
+5 Vendors & Purchasing PO Spend $186,920,763.28
+5 Vendors & Purchasing Variance PO Spend $2,750,933.27
+5 Vendors & Purchasing Variance % of Original 1.49%
+5 Vendors & Purchasing PO On-Time % 50.38%
+5 Vendors & Purchasing Avg Days Late 4.82
+6 Inventory Homes in Inventory 534.00
+6 Inventory Unsold Homes 217.00
+6 Inventory Unsold Started Homes 175.00
+6 Inventory Completed Unsold Specs 50.00
+6 Inventory Aged Specs 90+ Days 14.00
+6 Inventory Months of Supply 2.95
+7 Customers & Sales Reps Gross Orders - First-Time Buyer 244.00
+7 Customers & Sales Reps Gross Orders - Empty Nester 236.00
+7 Customers & Sales Reps Gross Orders - Move-Up Buyer 232.00
+7 Customers & Sales Reps Gross Orders - Relocation 105.00
+7 Customers & Sales Reps Gross Orders - Investor 63.00
+
+Completion time: 2026-12-02T16:18:48.8770398-06:00

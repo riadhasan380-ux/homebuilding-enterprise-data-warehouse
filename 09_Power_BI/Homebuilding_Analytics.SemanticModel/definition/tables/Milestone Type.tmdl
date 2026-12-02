@@ -1,0 +1,59 @@
+table 'Milestone Type'
+	lineageTag: 6393cc9e-87f4-5873-8e2e-053774114567
+
+	column MilestoneTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d357a08-03ea-5f60-947e-4de8b6791c6a
+		summarizeBy: none
+		sourceColumn: MilestoneTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MilestoneName
+		dataType: string
+		lineageTag: 02436e4c-e428-5bfe-a358-cfab9554f52a
+		summarizeBy: none
+		sourceColumn: MilestoneName
+		sortByColumn: SequenceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SequenceNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ff84f8d-56bc-5284-8174-cba4a915b900
+		summarizeBy: none
+		sourceColumn: SequenceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardDayOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: 252b2b2e-6c96-5676-8f23-13eebd089572
+		summarizeBy: none
+		sourceColumn: StandardDayOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstructionPhase
+		dataType: string
+		lineageTag: 97817b83-7db0-5d8b-820c-ac5d22dcd811
+		summarizeBy: none
+		sourceColumn: ConstructionPhase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Milestone Type' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_MilestoneType"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

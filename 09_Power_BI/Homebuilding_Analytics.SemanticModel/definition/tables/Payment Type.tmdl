@@ -1,0 +1,32 @@
+table 'Payment Type'
+	lineageTag: 58684d6e-803d-5c93-83bc-9f6cb85b4115
+
+	column PaymentTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bf60995-8d87-5832-b8cd-71f87f047548
+		summarizeBy: none
+		sourceColumn: PaymentTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTypeName
+		dataType: string
+		lineageTag: e807ffb3-8308-5b76-9dbb-2f6151497385
+		summarizeBy: none
+		sourceColumn: PaymentTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Payment Type' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_PaymentType"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

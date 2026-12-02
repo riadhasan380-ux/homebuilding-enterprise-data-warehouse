@@ -1,0 +1,158 @@
+table 'Sales Rep'
+	lineageTag: 1247cb92-4a96-58f2-8b6c-0c66a05602dd
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ebd9688b-7d74-5ce1-a5b8-0931f1925437
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09a730f5-490b-590f-a2c2-2171b9e90108
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNumber
+		dataType: string
+		lineageTag: e9a8654b-42c3-595a-848e-d2e39ec73cf7
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRepName
+		dataType: string
+		lineageTag: 506fecad-6f49-5b79-8bf3-ad1ca9a21df9
+		summarizeBy: none
+		sourceColumn: SalesRepName
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobTitle
+		dataType: string
+		lineageTag: b20e447e-1787-55fb-9210-7ece827ca6b1
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionName
+		dataType: string
+		lineageTag: 94f12b67-d2e2-5ca8-859b-07f0bf47ce01
+		summarizeBy: none
+		sourceColumn: DivisionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerName
+		dataType: string
+		lineageTag: 0573c9db-df14-502b-bffd-05687c4a4b26
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryCommunityName
+		dataType: string
+		lineageTag: 87d1591f-0459-581b-baf2-224da0a5d9c3
+		summarizeBy: none
+		sourceColumn: PrimaryCommunityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d2f65f13-5db8-5994-86fd-14cbf25e5a94
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TerminationDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a8319ca5-e761-5b69-8fb8-e08fae052cb9
+		summarizeBy: none
+		sourceColumn: TerminationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EmploymentStatus
+		dataType: string
+		lineageTag: 4d5fdcc2-03b9-57b2-bd39-e7d0cdc8add2
+		summarizeBy: none
+		sourceColumn: EmploymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommissionRate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64eeaf3b-7dfb-5e96-bd8f-b46a1e0a4beb
+		summarizeBy: none
+		sourceColumn: CommissionRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualUnitQuota
+		dataType: int64
+		formatString: 0
+		lineageTag: e963eec4-33c1-56cf-b714-051d401994d8
+		summarizeBy: none
+		sourceColumn: AnnualUnitQuota
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveFrom
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 776a3c62-8902-5bff-a039-a09030f3e5c3
+		summarizeBy: none
+		sourceColumn: EffectiveFrom
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveTo
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 90e11439-2bf8-553c-938e-13b07f15a5cf
+		summarizeBy: none
+		sourceColumn: EffectiveTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		lineageTag: 66b6a933-3ee9-510e-9665-eae7a97c41b4
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Rep' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_SalesRep"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,145 @@
+table 'Price Changes'
+	lineageTag: cf154f9a-3d59-5584-945d-e4d284f58eb1
+
+	measure 'Price Change Count' = CALCULATE(COUNTROWS('Price Changes'), 'Price Changes'[IsInitialPrice] = FALSE())
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: 205dc3eb-4340-5b47-916c-1c0c75613e2e
+
+	measure 'Price Increases' = CALCULATE(COUNTROWS('Price Changes'), 'Price Changes'[PriceChangeAmount] > 0)
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: 7b65ce1d-de1a-51ec-8d8d-a33dcd8dc696
+
+	measure 'Price Reductions' = CALCULATE(COUNTROWS('Price Changes'), 'Price Changes'[PriceChangeAmount] < 0)
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: b4752805-3be1-5d7c-8c49-855b7757b49e
+
+	measure 'Avg Price Change %' = CALCULATE(AVERAGE('Price Changes'[PriceChangePct]), 'Price Changes'[IsInitialPrice] = FALSE())
+		formatString: 0.00%
+		displayFolder: Pricing
+		lineageTag: 15176aaf-0d05-5101-a37d-41df4735a9e3
+
+	column PriceHistoryID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76f79cdb-3936-54f7-b8e3-c4bf3bb77a16
+		summarizeBy: none
+		sourceColumn: PriceHistoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0760809-0d3f-5217-a43c-d378d5b789df
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3427048-f6f5-54e2-afbc-44c7f177e3c2
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9bba42c-4441-5617-971d-4526cad39744
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 069a8743-19b3-554c-bd22-5ffa07098245
+		summarizeBy: none
+		sourceColumn: EffectiveDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChangeReason
+		dataType: string
+		lineageTag: 1f74d6d9-89bf-53c4-8efc-f73cd1b903bd
+		summarizeBy: none
+		sourceColumn: ChangeReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column BasePrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09096ce7-6d26-58da-aa24-7897f8deb4ac
+		summarizeBy: sum
+		sourceColumn: BasePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousBasePrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aa7e1fa4-41ff-566d-8ec1-3027badec4f6
+		summarizeBy: sum
+		sourceColumn: PreviousBasePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceChangeAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 400e10af-3316-5405-b49f-cc0c9f460cd3
+		summarizeBy: sum
+		sourceColumn: PriceChangeAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceChangePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 22712bba-bb20-5598-8421-692b867b970f
+		summarizeBy: sum
+		sourceColumn: PriceChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysSincePreviousChange
+		dataType: int64
+		formatString: 0
+		lineageTag: d2e66c18-6284-50fb-b58a-8d4dcfde32a1
+		summarizeBy: none
+		sourceColumn: DaysSincePreviousChange
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInitialPrice
+		dataType: boolean
+		lineageTag: 06a0b97d-e149-573e-b3e7-85cac85218fa
+		summarizeBy: none
+		sourceColumn: IsInitialPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Price Changes' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactPriceChange"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

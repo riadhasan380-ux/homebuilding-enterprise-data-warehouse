@@ -1,0 +1,166 @@
+table Milestones
+	lineageTag: 4d13897a-4bc4-5808-a9e4-6dad649764ee
+
+	measure 'Milestones Completed' = CALCULATE(COUNTROWS(Milestones), Milestones[IsCompleted] = TRUE())
+		formatString: #,0
+		displayFolder: Construction
+		lineageTag: 56487cdb-a9db-5190-88f4-e917707c726f
+
+	measure 'Avg Delay Days' = CALCULATE(AVERAGE(Milestones[DelayDays]), Milestones[IsCompleted] = TRUE())
+		formatString: 0.0
+		displayFolder: Construction
+		lineageTag: 3ef11a0e-166d-54c4-bab7-7018b760bc88
+
+	measure 'Late Milestone %' = DIVIDE(CALCULATE(COUNTROWS(Milestones), Milestones[IsLate] = TRUE()), [Milestones Completed])
+		formatString: 0.0%
+		displayFolder: Construction
+		lineageTag: 5d238de5-752a-5a54-93b1-b89e778ee39f
+
+	measure 'New Delays' = CALCULATE(COUNTROWS(Milestones), KEEPFILTERS(NOT ISBLANK(Milestones[DelayReason])))
+		formatString: #,0
+		displayFolder: Construction
+		lineageTag: b1c11128-9c1c-5c27-85ed-fdc2ed03a7e5
+
+	measure 'Avg Build Days' =
+			AVERAGEX(
+			    FILTER(Milestones, Milestones[IsCompleted] = TRUE() && RELATED('Milestone Type'[SequenceNumber]) = 80),
+			    RELATED(Home[BuildDays])
+			)
+		formatString: 0.0
+		displayFolder: Construction
+		lineageTag: 99fff6a8-6cab-5d83-b4b5-fd4983f72be7
+
+	column MilestoneID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1d45ef6-e301-5323-9948-8678fb6b2279
+		summarizeBy: none
+		sourceColumn: MilestoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fbc518e4-7f53-5f36-870b-fb743cb9b46e
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MilestoneTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52ef4df0-f88e-50e0-8f3e-1ed12ea8c743
+		summarizeBy: none
+		sourceColumn: MilestoneTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a23cb5a0-614f-53e6-a0e5-9f0816ca8593
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 482679e6-1eaf-52ad-9dcf-011879e2a246
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 88a0dd23-f5cc-5ed8-b949-0dbe41a23ac9
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b6ca217-d3b1-5d59-8ba0-bda78d6f5ad7
+		summarizeBy: none
+		sourceColumn: VendorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1802fbf-1c35-57dd-926a-1cfcf784a880
+		summarizeBy: none
+		sourceColumn: PlannedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3df041d3-bd83-5e01-a291-b52c9ac59db5
+		summarizeBy: none
+		sourceColumn: ActualDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 916ee16d-dc4d-5aab-9f24-d49d7d0f9f73
+		summarizeBy: none
+		sourceColumn: DelayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayReason
+		dataType: string
+		lineageTag: 265c614e-f48e-55af-b9d2-070f10517d02
+		summarizeBy: none
+		sourceColumn: DelayReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCompleted
+		dataType: boolean
+		lineageTag: c4c58b8c-34e6-5c81-a8cf-b2267b6197bf
+		summarizeBy: none
+		sourceColumn: IsCompleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLate
+		dataType: boolean
+		lineageTag: eef1fb57-90e3-52b6-9918-163f5c5c955a
+		summarizeBy: none
+		sourceColumn: IsLate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Milestones = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactConstructionMilestone"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

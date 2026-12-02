@@ -1,0 +1,452 @@
+table Sales
+	lineageTag: 51809635-196d-5ac9-9a1d-838523c54212
+
+	measure Closings = CALCULATE(COUNTROWS(Sales), Sales[IsClosed] = TRUE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: a16d69c1-2039-5f44-8514-75c56ddae3c1
+
+	measure Revenue = CALCULATE(SUM(Sales[NetSalesPrice]), Sales[IsClosed] = TRUE())
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: 61720e21-81b3-5fc7-8e4f-bda542e87167
+
+	measure 'Gross Profit' = SUM(Sales[GrossProfit])
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: 2a9111e2-9661-5f37-8d70-4d05fc93c957
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Revenue])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: eadd9759-cf9f-514e-9f2c-e25376b37191
+
+	measure 'Avg Closing Price' = DIVIDE([Revenue], [Closings])
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: e5ec9cae-f8fd-530b-9203-a40134ac9fdd
+
+	measure 'Gross Orders' = CALCULATE(COUNTROWS(Sales), USERELATIONSHIP('Date'[DateKey], Sales[ContractDateKey]))
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 3d96542e-4f00-5e3f-9905-2df5ac9e0845
+
+	measure Cancellations = CALCULATE(COUNTROWS(Sales), Sales[IsCancelled] = TRUE(), USERELATIONSHIP('Date'[DateKey], Sales[CancellationDateKey]))
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 129c0bbc-e26f-523c-be20-ba1993fb81c4
+
+	measure 'Net Orders' = [Gross Orders] - [Cancellations]
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 83aa8f65-b7f5-5b37-b529-4d03981ab27c
+
+	measure 'Cancellation Rate' = DIVIDE([Cancellations] + 0, [Gross Orders])
+		formatString: 0.0%
+		displayFolder: Orders
+		lineageTag: d1a1160e-5321-5c55-bc21-a0139421c564
+
+	measure 'Order Value' = CALCULATE(SUM(Sales[NetSalesPrice]), USERELATIONSHIP('Date'[DateKey], Sales[ContractDateKey]))
+		formatString: $#,0
+		displayFolder: Orders
+		lineageTag: d4ce6d34-2564-50c8-b54f-b27c3fcc2d1f
+
+	measure 'Incentive %' = CALCULATE(DIVIDE(SUM(Sales[IncentiveAmount]), SUM(Sales[GrossSalesPrice])), USERELATIONSHIP('Date'[DateKey], Sales[ContractDateKey]))
+		formatString: 0.00%
+		displayFolder: Pricing
+		lineageTag: aeb6f5fa-6ceb-5564-a184-31460aa80157
+
+	measure 'Options % of Base' = CALCULATE(DIVIDE(SUM(Sales[OptionsRevenue]), SUM(Sales[BasePrice])), Sales[IsCancelled] = FALSE(), USERELATIONSHIP('Date'[DateKey], Sales[ContractDateKey]))
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 13ae2b1b-a299-568e-8bd5-9ca211d1dfac
+
+	measure 'Data As Of Key' = CALCULATE(MAX(Sales[ContractDateKey]), REMOVEFILTERS())
+		formatString: 0
+		displayFolder: Helpers
+		lineageTag: 858c97ab-1d98-5c55-a5fc-f139735b702f
+
+	measure 'Backlog Units' =
+			VAR AsOf = MIN(MAX('Date'[DateKey]), [Data As Of Key])
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(Sales),
+			        REMOVEFILTERS('Date'),
+			        Sales[ContractDateKey] <= AsOf,
+			        OR(ISBLANK(Sales[CloseDateKey]), Sales[CloseDateKey] > AsOf),
+			        OR(ISBLANK(Sales[CancellationDateKey]), Sales[CancellationDateKey] > AsOf)
+			    )
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 48114196-14f8-5945-9175-ec21c947f242
+
+	measure 'Backlog Value' =
+			VAR AsOf = MIN(MAX('Date'[DateKey]), [Data As Of Key])
+			RETURN
+			    CALCULATE(
+			        SUM(Sales[NetSalesPrice]),
+			        REMOVEFILTERS('Date'),
+			        Sales[ContractDateKey] <= AsOf,
+			        OR(ISBLANK(Sales[CloseDateKey]), Sales[CloseDateKey] > AsOf),
+			        OR(ISBLANK(Sales[CancellationDateKey]), Sales[CancellationDateKey] > AsOf)
+			    )
+		formatString: $#,0
+		displayFolder: Orders
+		lineageTag: 4d44d1f1-0026-535a-99d9-329c41f61331
+
+	measure 'Data As Of Date' = VAR k = [Data As Of Key] RETURN DATE(INT(k / 10000), MOD(INT(k / 100), 100), MOD(k, 100))
+		formatString: yyyy-mm-dd
+		displayFolder: Helpers
+		lineageTag: 3d927c6b-03c0-5997-9a29-0424959aea43
+
+	measure 'Revenue LY' =
+			-- same calendar days last year, capped at the as-of date so a partial year compares fairly
+			VAR Periods = DATESBETWEEN('Date'[Date], MIN('Date'[Date]), MIN(MAX('Date'[Date]), [Data As Of Date]))
+			RETURN CALCULATE([Revenue], SAMEPERIODLASTYEAR(Periods))
+		formatString: $#,0
+		displayFolder: Time intelligence
+		lineageTag: 53b900d7-e973-5851-9abb-14b976a17208
+
+	measure 'Revenue YoY %' = DIVIDE([Revenue] - [Revenue LY], [Revenue LY])
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: 992403cf-c549-55a7-a5c8-d3771d9f9694
+
+	measure 'Revenue YTD' = TOTALYTD([Revenue], 'Date'[Date])
+		formatString: $#,0
+		displayFolder: Time intelligence
+		lineageTag: c29ca8ba-774e-5d37-9e22-64f308de5e44
+
+	measure 'Net Orders LY' =
+			VAR Periods = DATESBETWEEN('Date'[Date], MIN('Date'[Date]), MIN(MAX('Date'[Date]), [Data As Of Date]))
+			RETURN CALCULATE([Net Orders], SAMEPERIODLASTYEAR(Periods))
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 6c915b7e-09fe-5d84-b67d-5d5d0a625fc7
+
+	measure 'Net Orders YoY %' = DIVIDE([Net Orders] - [Net Orders LY], [Net Orders LY])
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: 937effe6-e0e9-59f7-ba0b-9e75f8637ed7
+
+	measure 'Closings LY' =
+			VAR Periods = DATESBETWEEN('Date'[Date], MIN('Date'[Date]), MIN(MAX('Date'[Date]), [Data As Of Date]))
+			RETURN CALCULATE([Closings], SAMEPERIODLASTYEAR(Periods))
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: e8587a87-f95c-5d32-95ea-c1367c01c8b4
+
+	measure 'Closings YoY %' = DIVIDE([Closings] - [Closings LY], [Closings LY])
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: ec8eca66-e273-5bd8-94d4-296257b4da95
+
+	measure 'Avg Days to Close' = CALCULATE(AVERAGE(Sales[DaysToClose]), Sales[IsClosed] = TRUE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 9c9e945c-a7e3-53cc-9814-2f8f7e4417cc
+
+	measure 'Closed Sq Ft' = CALCULATE(SUMX(Sales, RELATED('Home Model'[SquareFeet])), Sales[IsClosed] = TRUE())
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: 4ed2e99b-d04d-54ce-b6e2-40b99316b852
+
+	measure 'Revenue per Sq Ft' = DIVIDE([Revenue], [Closed Sq Ft])
+		formatString: $#,0.00
+		displayFolder: Pricing
+		lineageTag: a1dc6061-8d3b-5144-a57d-1e16ee3ca43b
+
+	measure 'Cost per Sq Ft' = DIVIDE(SUM(Sales[HomeCost]), [Closed Sq Ft])
+		formatString: $#,0.00
+		displayFolder: Pricing
+		lineageTag: be39217b-9ddd-514b-b64b-48f955431853
+
+	column SalesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 836c16ba-4e39-5abc-b32c-c8b3d26b34eb
+		summarizeBy: none
+		sourceColumn: SalesID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractNumber
+		dataType: string
+		lineageTag: 13deec9b-6733-523e-a973-4755a90d4e3d
+		summarizeBy: none
+		sourceColumn: ContractNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b878023f-0a85-5e9e-8fc1-fd6a0cf23f3a
+		summarizeBy: none
+		sourceColumn: ContractDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledCloseDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6806edd1-0e67-56ea-a578-dc02801e3eff
+		summarizeBy: none
+		sourceColumn: ScheduledCloseDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CloseDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f74e605-c774-5c24-8770-5cd6e91d0a07
+		summarizeBy: none
+		sourceColumn: CloseDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a955b9b-b725-54fc-9c53-bc5d1cbfe159
+		summarizeBy: none
+		sourceColumn: CancellationDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93d4f1e1-2551-52e6-b5b8-3c367ee2b6d6
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5070a591-e2ec-57c8-afb3-77f2c8e81242
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89ded108-6dea-51d4-be87-aae36a24a075
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54dc6092-4646-51cd-a4a1-a76e5f85b94f
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1be8b789-1f40-5056-97c5-040931b25eb1
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a958b1e5-eb08-5755-ac5c-4020ed561b5c
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleProfileKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f192f82-525f-5719-bdb2-606836068dba
+		summarizeBy: none
+		sourceColumn: SaleProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationReasonKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c637719-704f-5cd3-bfb5-d61166e760e1
+		summarizeBy: none
+		sourceColumn: CancellationReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleStatus
+		dataType: string
+		lineageTag: 5f29f454-a9bc-54f5-a91b-459b55a77d49
+		summarizeBy: none
+		sourceColumn: SaleStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column BasePrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2b30048e-4894-535a-8f21-e155feaadeaf
+		summarizeBy: sum
+		sourceColumn: BasePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotPremium
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f648da4e-b42a-5d51-8475-9e61a90604d2
+		summarizeBy: sum
+		sourceColumn: LotPremium
+
+		annotation SummarizationSetBy = Automatic
+
+	column OptionsRevenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a8f9123-5278-5dd7-81b5-64158bf0196f
+		summarizeBy: sum
+		sourceColumn: OptionsRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossSalesPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cc17ed35-d5e8-5c27-863e-288de22e5dc3
+		summarizeBy: sum
+		sourceColumn: GrossSalesPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncentiveAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 004c8e64-f66d-5151-bc9a-94756b0a18c2
+		summarizeBy: sum
+		sourceColumn: IncentiveAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetSalesPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e02b6083-1d6e-5c70-a79c-d0eb1d31cd9d
+		summarizeBy: sum
+		sourceColumn: NetSalesPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column EarnestMoneyAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9dc7e6b7-4801-5a05-8f65-9e4e74319d4f
+		summarizeBy: sum
+		sourceColumn: EarnestMoneyAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeCost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d6ca795b-a6b7-5ae6-a3d3-9c3ec3a503da
+		summarizeBy: sum
+		sourceColumn: HomeCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossProfit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 963e0ac5-57ef-5518-8564-f2099c61836f
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesCommission
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f2796dc5-4de1-531a-a572-dafbd1405b30
+		summarizeBy: sum
+		sourceColumn: SalesCommission
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsClosed
+		dataType: boolean
+		lineageTag: d392a43d-ca34-56c9-8391-14c1dd5bffa4
+		summarizeBy: none
+		sourceColumn: IsClosed
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCancelled
+		dataType: boolean
+		lineageTag: a0dcfc1c-9e3a-531e-bd1c-58834dfa7bfa
+		summarizeBy: none
+		sourceColumn: IsCancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBacklog
+		dataType: boolean
+		lineageTag: b001b99c-3e53-5e85-9e14-5a8404bf0549
+		summarizeBy: none
+		sourceColumn: IsBacklog
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToClose
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e7dd76f-703f-5940-801e-89b3f3f0a3d3
+		summarizeBy: none
+		sourceColumn: DaysToClose
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToCancel
+		dataType: int64
+		formatString: 0
+		lineageTag: 90eb3494-d0a7-540b-8a80-ea4c7ad07d01
+		summarizeBy: none
+		sourceColumn: DaysToCancel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactSales"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

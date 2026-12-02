@@ -1,0 +1,17 @@
+Concurrency guard test (sandbox, SQL Server 2025 Developer on Linux, 2026-12-02T08:00Z)
+Max BatchID before: 7   after: 7
+
+== Session A
+ 
+-
+Session A: sp_getapplock returned 0 at 2026-12-02 02:00:06.398
+ 
+-
+Session A: rolled back at 2026-12-02 02:00:18.402
+
+== Session B
+ 
+-
+Session B: starting pipeline at 2026-12-02 02:00:10.432
+Msg 50200, Level 16, State 1, Server vm, Procedure etl.usp_RunPipeline, Line 22
+Another pipeline run is in progress.

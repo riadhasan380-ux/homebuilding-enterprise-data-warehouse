@@ -1,0 +1,140 @@
+Negative test of test.usp_RunDataTests (sandbox, 2026-12-02T08:00Z). Script:
+
+USE Homebuilding_Analytics;
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+-- Negative test: break the data on purpose inside a transaction, run the data tests, then roll back.
+BEGIN TRAN;
+  -- 1. Change the price of one closed sale in the warehouse only
+  UPDATE TOP (1) dw.FactSales SET NetSalesPrice += 1000 WHERE IsClosed = 1;
+  -- 2. Change one customer's city in the source without loading it
+  UPDATE TOP (1) src.Customer SET City = N'Nowhere';
+  -- 3. Make an expired SCD2 version overlap the next one (a filtered unique index already blocks two current rows)
+  UPDATE TOP (1) dw.DimCustomer SET EffectiveTo = DATEADD(DAY, 1, EffectiveTo) WHERE IsCurrent = 0 AND CustomerKey > 0;
+  -- 4. Remove one payment from the warehouse
+  DELETE TOP (1) FROM dw.FactPayment;
+  EXEC test.usp_RunDataTests @Notes = N'Negative test (rolled back)';
+ROLLBACK;
+SELECT @@TRANCOUNT AS OpenTransactions,
+       (SELECT COUNT(*) FROM test.TestRun WHERE Notes = N'Negative test (rolled back)') AS TestRunsKept;
+
+Output:
+Changed database context to 'Homebuilding_Analytics'.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+Category Tests Passed Failed
+-------- ----- ------ ------
+Row counts 36 35 1
+Duplicates 5 5 0
+Referential integrity 6 6 0
+Reconciliation 34 30 4
+SCD Type 2 7 6 1
+Data quality 8 8 0
+Business rules 7 6 1
+TestResultID Category TestName Expected Actual Result
+------------ -------- -------- -------- ------ ------
+117 Row counts src.Region rows = ods.Region rows 5 5 PASS
+118 Row counts src.Division rows = ods.Division rows 20 20 PASS
+119 Row counts src.CancellationReason rows = ods.CancellationReason rows 10 10 PASS
+120 Row counts src.PaymentType rows = ods.PaymentType rows 5 5 PASS
+121 Row counts src.CostCategory rows = ods.CostCategory rows 8 8 PASS
+122 Row counts src.MilestoneType rows = ods.MilestoneType rows 8 8 PASS
+123 Row counts src.DesignOptionCategory rows = ods.DesignOptionCategory rows 10 10 PASS
+124 Row counts src.DesignOption rows = ods.DesignOption rows 78 78 PASS
+125 Row counts src.HomeModel rows = ods.HomeModel rows 36 36 PASS
+126 Row counts src.Community rows = ods.Community rows 120 120 PASS
+127 Row counts src.CommunityHomeModel rows = ods.CommunityHomeModel rows 666 666 PASS
+128 Row counts src.Employee rows = ods.Employee rows 629 629 PASS
+129 Row counts src.SalesRepresentative rows = ods.SalesRepresentative rows 158 158 PASS
+130 Row counts src.Customer rows = ods.Customer rows 6229 6229 PASS
+131 Row counts src.Home rows = ods.Home rows 6070 6070 PASS
+132 Row counts src.HomePriceHistory rows = ods.HomePriceHistory rows 7988 7988 PASS
+133 Row counts src.HomeInventory rows = ods.HomeInventory rows 21211 21211 PASS
+134 Row counts src.SalesTransaction rows = ods.SalesTransaction rows 6448 6448 PASS
+135 Row counts src.SalesCancellation rows = ods.SalesCancellation rows 645 645 PASS
+136 Row counts src.DesignSelection rows = ods.DesignSelection rows 34795 34795 PASS
+137 Row counts src.CustomerPayment rows = ods.CustomerPayment rows 17269 17269 PASS
+138 Row counts src.Vendor rows = ods.Vendor rows 298 298 PASS
+139 Row counts src.PurchaseOrder rows = ods.PurchaseOrder rows 47733 47733 PASS
+140 Row counts src.ConstructionCost rows = ods.ConstructionCost rows 47840 47840 PASS
+141 Row counts src.ConstructionMilestone rows = ods.ConstructionMilestone rows 47880 47880 PASS
+142 Row counts FactSales = ods.SalesTransaction 6448 6448 PASS
+143 Row counts FactConstructionCost = ods.ConstructionCost 47840 47840 PASS
+144 Row counts FactPriceChange = ods.HomePriceHistory 7988 7988 PASS
+145 Row counts FactPayment = ods.CustomerPayment 17269 17268 FAIL
+146 Row counts FactPurchaseOrder = ods.PurchaseOrder 47733 47733 PASS
+147 Row counts FactConstructionMilestone = ods.ConstructionMilestone 47880 47880 PASS
+148 Row counts FactDesignSelection = ods.DesignSelection 34795 34795 PASS
+149 Row counts Current DimCustomer members = ods.Customer 6229 6229 PASS
+150 Row counts Current DimEmployee members = ods.Employee 629 629 PASS
+151 Row counts Current DimCommunity members = ods.Community 120 120 PASS
+152 Row counts DimHome members = ods.Home 6070 6070 PASS
+153 Duplicates Duplicate customer numbers in ODS 0 0 PASS
+154 Duplicates Duplicate customer emails in ODS 0 0 PASS
+155 Duplicates Duplicate contract numbers in FactSales 0 0 PASS
+156 Duplicates Homes with more than one live (pending/closed) contract 0 0 PASS
+157 Duplicates Duplicate PO numbers in FactPurchaseOrder 0 0 PASS
+158 Referential integrity Foreign keys disabled or not trusted (src, ods, dw) 0 0 PASS
+159 Referential integrity Foreign keys defined on warehouse facts 58 58 PASS
+160 Referential integrity FactSales rows with an unknown (-1) key that should always resolve 0 0 PASS
+161 Referential integrity Cancelled flag disagrees with cancellation reason/date keys 0 0 PASS
+162 Referential integrity Design selections: customer key missing only for builder selections 0 0 PASS
+163 Referential integrity Payments whose contract is missing from FactSales 0 0 PASS
+164 Reconciliation Closed revenue: src = FactSales 2738962350.00 2738963350.00 FAIL
+165 Reconciliation Total contract value (all statuses): src = FactSales 3217523180.00 3217524180.00 FAIL
+166 Reconciliation Gross profit on closed sales: src = FactSales 679829243.55 679829243.55 PASS
+167 Reconciliation Actual construction cost: src = FactConstructionCost 2205209253.54 2205209253.54 PASS
+168 Reconciliation Budgeted construction cost: src = FactConstructionCost 2222544034.72 2222544034.72 PASS
+169 Reconciliation Purchase order amount: src = FactPurchaseOrder 1624113863.64 1624113863.64 PASS
+170 Reconciliation PO amount = committed amount on cost lines 1624113863.64 1624113863.64 PASS
+171 Reconciliation Signed payment amount: src = FactPayment 2898011255.00 2898006055.00 FAIL
+172 Reconciliation Design option revenue: src = FactDesignSelection 208188555.00 208188555.00 PASS
+173 Reconciliation Rows that differ in any column: src.Region vs ods.Region 0 0 PASS
+174 Reconciliation Rows that differ in any column: src.Division vs ods.Division 0 0 PASS
+175 Reconciliation Rows that differ in any column: src.CancellationReason vs ods.CancellationReason 0 0 PASS
+176 Reconciliation Rows that differ in any column: src.PaymentType vs ods.PaymentType 0 0 PASS
+177 Reconciliation Rows that differ in any column: src.CostCategory vs ods.CostCategory 0 0 PASS
+178 Reconciliation Rows that differ in any column: src.MilestoneType vs ods.MilestoneType 0 0 PASS
+179 Reconciliation Rows that differ in any column: src.DesignOptionCategory vs ods.DesignOptionCategory 0 0 PASS
+180 Reconciliation Rows that differ in any column: src.DesignOption vs ods.DesignOption 0 0 PASS
+181 Reconciliation Rows that differ in any column: src.HomeModel vs ods.HomeModel 0 0 PASS
+182 Reconciliation Rows that differ in any column: src.Community vs ods.Community 0 0 PASS
+183 Reconciliation Rows that differ in any column: src.CommunityHomeModel vs ods.CommunityHomeModel 0 0 PASS
+184 Reconciliation Rows that differ in any column: src.Employee vs ods.Employee 0 0 PASS
+185 Reconciliation Rows that differ in any column: src.SalesRepresentative vs ods.SalesRepresentative 0 0 PASS
+186 Reconciliation Rows that differ in any column: src.Customer vs ods.Customer 0 2 FAIL
+187 Reconciliation Rows that differ in any column: src.Home vs ods.Home 0 0 PASS
+188 Reconciliation Rows that differ in any column: src.HomePriceHistory vs ods.HomePriceHistory 0 0 PASS
+189 Reconciliation Rows that differ in any column: src.HomeInventory vs ods.HomeInventory 0 0 PASS
+190 Reconciliation Rows that differ in any column: src.SalesTransaction vs ods.SalesTransaction 0 0 PASS
+191 Reconciliation Rows that differ in any column: src.SalesCancellation vs ods.SalesCancellation 0 0 PASS
+192 Reconciliation Rows that differ in any column: src.DesignSelection vs ods.DesignSelection 0 0 PASS
+193 Reconciliation Rows that differ in any column: src.CustomerPayment vs ods.CustomerPayment 0 0 PASS
+194 Reconciliation Rows that differ in any column: src.Vendor vs ods.Vendor 0 0 PASS
+195 Reconciliation Rows that differ in any column: src.PurchaseOrder vs ods.PurchaseOrder 0 0 PASS
+196 Reconciliation Rows that differ in any column: src.ConstructionCost vs ods.ConstructionCost 0 0 PASS
+197 Reconciliation Rows that differ in any column: src.ConstructionMilestone vs ods.ConstructionMilestone 0 0 PASS
+198 SCD Type 2 DimCustomer members without exactly one current version 0 0 PASS
+199 SCD Type 2 DimEmployee members without exactly one current version 0 0 PASS
+200 SCD Type 2 DimCommunity members without exactly one current version 0 0 PASS
+201 SCD Type 2 Gaps or overlaps between consecutive versions 0 1 FAIL
+202 SCD Type 2 Members whose history does not span 1900-01-01 to 9999-12-31 0 0 PASS
+203 SCD Type 2 Sales pointing at a dimension version not valid on the contract date 0 0 PASS
+204 SCD Type 2 Current customer versions that differ from the ODS 0 0 PASS
+205 Data quality Rows rejected = injected rows expected to be rejected 66 66 PASS
+206 Data quality Injected bad rows that were not rejected 0 0 PASS
+207 Data quality Rows removed as duplicates = injected duplicates 1294 1294 PASS
+208 Data quality Rejected synthetic customers that reached the ODS 0 0 PASS
+209 Data quality ODS customer phones not in (999) 999-9999 format 0 0 PASS
+210 Data quality ODS customer emails not trimmed lower case 0 0 PASS
+211 Data quality ODS customer state codes not in the state lookup 0 0 PASS
+212 Data quality ODS customer names with leading/trailing spaces 0 0 PASS
+213 Business rules Under-contract homes in snapshot 20261130 = backlog in FactSales 267 267 PASS
+214 Business rules Snapshot rows for a home on or after its closing date 0 0 PASS
+215 Business rules Closed sales missing cost, profit or close date 0 0 PASS
+216 Business rules Open or cancelled sales carrying recognized profit 0 0 PASS
+217 Business rules Sales not in exactly one of closed / cancelled / backlog 0 0 PASS
+218 Business rules Gross price - incentive <> net price 0 1 FAIL
+219 Business rules DimDate has one row for every calendar day in range 4018 4018 PASS
+OpenTransactions TestRunsKept
+---------------- ------------
+0 0

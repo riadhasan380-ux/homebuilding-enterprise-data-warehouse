@@ -1,0 +1,354 @@
+Changed database context to 'Homebuilding_Analytics'.
+PremiumSales
+------------
+544
+CommunityName City
+------------- ----
+Harbor Trails McKinney
+Heron Heights Cypress
+Juniper Heights McKinney
+Lake Trails Frisco
+Magnolia Estates Fort Worth
+Magnolia Grove Kyle
+Meadow Crossing Georgetown
+Meadow Grove Conroe
+Mill Estates Georgetown
+Mill Preserve Cypress
+Pine Park Schertz
+River Grove Boerne
+River Point Schertz
+Sage Meadows Fort Worth
+Shadow Vista Cypress
+Silver Commons Katy
+Silver Landing Schertz
+Silver Village Pearland
+Spring Hollow Boerne
+Spring Landing Boerne
+Stone Reserve McKinney
+Stone Village Round Rock
+Sun Bend Prosper
+Thistle Hollow Conroe
+Thistle Park Leander
+Timber Estates Fort Worth
+Timber Point Round Rock
+DivisionName ContractNumber NetSalesPrice
+------------ -------------- -------------
+Salt Lake City SC-2022-002610 1588365.00
+Charlotte SC-2025-005334 1428655.00
+Denver SC-2026-005926 1295700.00
+San Antonio SC-2026-006110 1226760.00
+Atlanta SC-2025-004827 1190410.00
+Houston SC-2025-004656 1167070.00
+Jacksonville SC-2021-002016 1160440.00
+Indianapolis SC-2026-006098 1103715.00
+Kansas City SC-2025-004734 1086125.00
+Columbus SC-2026-006040 1021880.00
+Austin SC-2025-005404 990395.00
+Nashville SC-2026-005569 981450.00
+Dallas-Fort Worth SC-2026-005635 943880.00
+Orlando SC-2026-005881 941260.00
+Tampa SC-2024-004607 905245.00
+Sarasota SC-2022-002828 888835.00
+Boise SC-2022-002618 888650.00
+Phoenix SC-2026-006087 874325.00
+Raleigh SC-2026-005977 856640.00
+Oklahoma City SC-2026-005951 654695.00
+VendorsWithoutVariancePOs
+-------------------------
+0
+ModelName Series SquareFeet
+--------- ------ ----------
+The Dalton Classic 2100
+The Ellison Classic 2240
+The Fairview Classic 2380
+The Grayson Classic 2510
+The Hartwell Classic 2640
+The Irving Classic 2800
+The Juniper Classic 2950
+DivisionName Closings AvgPrice
+------------ -------- --------
+Salt Lake City 214 702804
+Nashville 295 621907
+Denver 258 612686
+Austin 295 582074
+Sarasota 257 567781
+Phoenix 330 535933
+Boise 255 519922
+DivisionName CommunityName Closings ShareOfDivisionPct
+------------ ------------- -------- ------------------
+Salt Lake City Trail Crossing 26 74.3
+Jacksonville Willow Vista 20 66.7
+San Antonio River Grove 16 66.7
+Denver Silver Park 16 57.1
+Orlando Hidden Hollow 26 55.3
+Boise Oak Heights 18 52.9
+Kansas City Amber Landing 15 50.0
+Boise Wild Park 16 47.1
+Raleigh Heron Trails 23 46.9
+Nashville Aspen Hollow 23 45.1
+Level Name JobTitle
+----- ---- --------
+0 Aisha Perry Sales Representative
+1 Linh Bennett Sales Manager
+2 Jeremy Owens Division President
+3 Katherine Santos Region President
+4 Linh Lopez Chief Operating Officer
+5 Isabella Wells Chief Executive Officer
+WeekStart Contracts
+--------- ---------
+2026-11-02 9
+2026-11-23 11
+2026-01-26 12
+2026-08-17 12
+2026-09-21 12
+Series ModelName Closings RowNum Rnk DenseRnk
+------ --------- -------- ------ --- --------
+Classic The Bradford 60 1 1 1
+Classic The Dalton 52 2 2 2
+Classic The Aspen 47 3 3 3
+Classic The Ellison 38 4 4 4
+Classic The Irving 37 5 5 5
+Classic The Grayson 29 6 6 6
+Classic The Fairview 26 7 7 7
+Classic The Juniper 22 8 8 8
+Classic The Carlisle 16 9 9 9
+Classic The Hartwell 15 10 10 10
+Estate The Ashford 10 1 1 1
+Estate The Belmont 8 2 2 2
+Estate The Everly 8 3 2 2
+Estate The Davenport 7 4 4 3
+Estate The Castlewood 2 5 5 4
+Signature The Kensington 47 1 1 1
+Signature The Laurel 46 2 2 2
+Signature The Quincy 44 3 3 3
+Signature The Redbud 26 4 4 4
+Signature The Magnolia 26 5 4 4
+Signature The Northgate 21 6 6 5
+Signature The Oakmont 19 7 7 6
+Signature The Sterling 18 8 8 7
+Signature The Prescott 15 9 9 8
+Signature The Thornton 1 10 10 9
+Townhome The Cove Row 32 1 1 1
+Townhome The Birch Row 25 2 2 2
+Townhome The Easton Row 25 3 2 2
+Townhome The Alder Row 17 4 4 3
+Townhome The Dune Row 17 5 4 3
+Townhome The Fenwick Row 16 6 6 4
+Villa The Tamarind 30 1 1 1
+Villa The Umber 23 2 2 2
+Villa The Verbena 22 3 3 3
+Villa The Sage 21 4 4 4
+Quartile Homes FromPrice ToPrice
+-------- ----- --------- -------
+1 217 229610.00 387105.00
+2 217 387185.00 492125.00
+3 217 492315.00 657835.00
+4 217 658190.00 1585415.00
+YearMonth NetOrders PrevMonth Change NextMonth
+--------- --------- --------- ------ ---------
+2025-12 56 NULL NULL 70
+2026-01 70 56 14 93
+2026-02 93 70 23 80
+2026-03 80 93 -13 96
+2026-04 96 80 16 92
+2026-05 92 96 -4 79
+2026-06 79 92 -13 69
+2026-07 69 79 -10 61
+2026-08 61 69 -8 62
+2026-09 62 61 1 65
+2026-10 65 62 3 51
+2026-11 51 65 -14 NULL
+YearMonth RevenueM YTDRevenueM Moving3MonthAvgM
+--------- -------- ----------- ----------------
+2025-01 35.78 35.78 35.78
+2025-02 37.24 73.02 36.51
+2025-03 44.44 117.46 39.15
+2025-04 32.85 150.31 38.18
+2025-05 32.75 183.07 36.68
+2025-06 41.47 224.53 35.69
+2025-07 34.71 259.24 36.31
+2025-08 44.64 303.88 40.27
+2025-09 38.02 341.91 39.13
+2025-10 35.80 377.70 39.49
+2025-11 49.02 426.73 40.95
+2025-12 40.67 467.39 41.83
+ModelName FirstPrice LatestPrice
+--------- ---------- -----------
+The Aspen 203500.00 257500.00
+The Carlisle 242500.00 306500.00
+The Ellison 279000.00 359000.00
+The Fairview 294000.00 368500.00
+The Northgate 404500.00 523000.00
+The Prescott 451000.00 563000.00
+DivisionName RevenueM SharePct
+------------ -------- --------
+Phoenix 42.1 9.0
+Nashville 35.8 7.7
+Dallas-Fort Worth 32.9 7.0
+Salt Lake City 29.6 6.3
+Columbus 28.7 6.1
+Charlotte 28.0 6.0
+Orlando 26.4 5.7
+Atlanta 25.1 5.4
+Houston 25.3 5.4
+Sarasota 23.7 5.1
+Raleigh 23.1 4.9
+Austin 21.3 4.5
+Tampa 20.9 4.5
+Boise 18.8 4.0
+Denver 17.3 3.7
+Indianapolis 16.6 3.6
+Oklahoma City 14.3 3.1
+Kansas City 14.1 3.0
+San Antonio 13.4 2.9
+Jacksonville 10.1 2.2
+DivisionName ContractNumber NetSalesPrice PctRank CumeDist
+------------ -------------- ------------- ------- --------
+Houston SC-2025-004656 1167070.00 1.000 1.000
+Houston SC-2024-004276 1034800.00 .979 .980
+Houston SC-2024-004143 948555.00 .958 .959
+Houston SC-2024-003910 930495.00 .938 .939
+Houston SC-2025-004830 769380.00 .917 .918
+Houston SC-2025-005395 765880.00 .896 .898
+Houston SC-2024-004333 746845.00 .875 .878
+Houston SC-2025-005087 728305.00 .854 .857
+Houston SC-2024-004520 717965.00 .833 .837
+Houston SC-2025-005442 696805.00 .813 .816
+Region Division Closings
+------ -------- --------
+Florida Jacksonville 42
+Florida Orlando 42
+Florida Sarasota 41
+Florida Tampa 44
+Florida Region total 169
+Midwest & Plains Columbus 56
+Midwest & Plains Indianapolis 46
+Midwest & Plains Kansas City 25
+Midwest & Plains Oklahoma City 33
+Midwest & Plains Region total 160
+Mountain West Boise 26
+Mountain West Denver 46
+Mountain West Phoenix 64
+Mountain West Salt Lake City 27
+Mountain West Region total 163
+Southeast Atlanta 44
+Southeast Charlotte 32
+Southeast Nashville 36
+Southeast Raleigh 45
+Southeast Region total 157
+Texas Austin 50
+Texas Dallas-Fort Worth 45
+Texas Houston 46
+Texas San Antonio 39
+Texas Region total 180
+All regions  829
+Series SaleType Contracts GroupingLevel
+------ -------- --------- -------------
+NULL Model 116 2
+NULL Presale 3338 2
+NULL Spec 2994 2
+NULL NULL 6448 3
+Classic NULL 2809 1
+Estate NULL 202 1
+Signature NULL 2041 1
+Townhome NULL 989 1
+Villa NULL 407 1
+FinancingGroup Channel RevenueM
+-------------- ------- --------
+Cash Direct 194.1
+Cash Realtor 178.9
+Cash (all) 372.9
+Conventional Direct 854.5
+Conventional Realtor 772.9
+Conventional (all) 1627.4
+Government Direct 388.1
+Government Realtor 350.5
+Government (all) 738.6
+(all) Direct 1436.7
+(all) Realtor 1302.3
+(all) (all) 2739.0
+DivisionName 2022 2023 2024 2025 2026
+------------ ---- ---- ---- ---- ----
+Atlanta 77 22 35 45 44
+Austin 74 31 32 36 50
+Boise 78 19 27 34 26
+Charlotte 41 23 53 40 32
+Columbus 53 35 28 66 56
+Dallas-Fort Worth 69 66 73 68 45
+Denver 65 25 31 28 46
+Houston 46 21 49 49 46
+Indianapolis 36 24 33 37 46
+Jacksonville 59 51 41 30 42
+Kansas City 25 16 16 30 25
+Nashville 68 27 47 51 36
+Oklahoma City 49 41 36 39 33
+Orlando 60 54 42 47 42
+Phoenix 60 34 28 73 64
+Raleigh 65 41 55 49 45
+Salt Lake City 47 40 12 35 27
+San Antonio 38 53 42 24 39
+Sarasota 44 36 39 43 41
+Tampa 51 38 32 44 44
+ContractNumber Component Amount
+-------------- --------- ------
+SC-2020-000001 BasePrice 523000.00
+SC-2020-000001 LotPremium .00
+SC-2020-000001 OptionsRevenue 12250.00
+SC-2020-000001 IncentiveAmount 13800.00
+HomeCode OptionName ExtendedPrice
+-------- ---------- -------------
+HOU-01-L001 3-Car Garage Extension 20355.00
+HOU-01-L001 Extended Primary Suite 15725.00
+HOU-01-L001 Extended Paver Patio 8280.00
+HOU-01-L002 Bathroom Vanity Upgrade 16100.00
+HOU-01-L002 Extended Covered Patio 12620.00
+HOU-01-L002 Study with French Doors 7920.00
+HOU-01-L003 Porcelain Tile - Wet Areas 4405.00
+HOU-01-L003 Soft-Close Drawers and Doors 2060.00
+HOU-01-L003 240V EV Charger Outlet in Garage 1210.00
+HOU-01-L004 Bathroom Vanity Upgrade 15330.00
+HOU-01-L004 Pergola Package 9075.00
+HOU-01-L004 Waterproof LVP - Bedrooms 5105.00
+HOU-01-L005 Butler's Pantry Cabinetry 6295.00
+HOU-01-L005 Porcelain Tile - Wet Areas 3980.00
+HOU-01-L005 Double Wall Oven 3725.00
+HomeCode HomeType InventoryStatus StatusStartDate
+-------- -------- --------------- ---------------
+ATL-05-L062 Spec Spec - Under Construction 2026-07-31
+ATL-05-L064 Spec Spec - Under Construction 2026-09-21
+ATL-05-L065 Spec Spec - Under Construction 2026-11-11
+ATL-05-L066 Spec Spec - Under Construction 2026-09-10
+ATL-06-L041 Spec Under Contract 2026-11-24
+ATL-06-L043 Spec Spec - Under Construction 2026-08-22
+ATL-06-L045 Spec Spec - Under Construction 2026-06-19
+ATL-06-L052 Spec Spec - Under Construction 2026-11-12
+ATL-07-L013 Spec Spec - Under Construction 2026-10-08
+AUS-04-L052 Spec Under Contract 2026-11-12
+CommunityName PlansOffered
+------------- ------------
+Magnolia Grove The Bradford, The Sage, The Tamarind, The Umber, The Verbena
+Meadow Crossing The Bradford, The Ellison, The Grayson, The Kensington, The Laurel, The Redbud
+Stone Village The Aspen, The Dalton, The Grayson, The Kensington, The Laurel, The Magnolia
+SellingSeason IsWeekend Contracts
+------------- --------- ---------
+Fall 0 1085
+Fall 1 449
+Spring 0 1297
+Spring 1 531
+Summer 0 1226
+Summer 1 500
+Winter 0 963
+Winter 1 397
+DivisionName Units
+------------ -----
+Phoenix 18
+Salt Lake City 18
+Austin 16
+CloseMonth Units
+---------- -----
+2026-11-30 19
+2026-12-31 60
+2027-01-31 38
+2027-02-28 35
+2027-03-31 31
+2027-04-30 23

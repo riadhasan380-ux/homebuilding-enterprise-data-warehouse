@@ -1,0 +1,166 @@
+table 'Construction Cost'
+	lineageTag: 4486ff2f-2f9f-550e-9b01-5f1eb089d8a6
+
+	measure Budget = SUM('Construction Cost'[BudgetAmount])
+		formatString: $#,0
+		displayFolder: Construction
+		lineageTag: 84b6f153-2c3a-5dd1-9ca1-f8cfcab41797
+
+	measure 'Actual Cost' = SUM('Construction Cost'[ActualAmount])
+		formatString: $#,0
+		displayFolder: Construction
+		lineageTag: 81f1fa15-4178-569e-8f6d-859145bbd02a
+
+	measure 'Cost Variance' = SUM('Construction Cost'[VarianceAmount])
+		formatString: $#,0
+		displayFolder: Construction
+		lineageTag: a689515b-706d-58c4-80f0-66381ad76719
+
+	measure 'Cost Variance %' = DIVIDE([Cost Variance], CALCULATE([Budget], 'Construction Cost'[CostStatus] = "Final"))
+		formatString: 0.00%
+		displayFolder: Construction
+		lineageTag: 34903fcf-5dc2-5989-8960-a4cce75643df
+
+	column ConstructionCostID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c32a1515-ca18-5738-9b3a-28c42117a95f
+		summarizeBy: none
+		sourceColumn: ConstructionCostID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8cf7c1a-7c7e-577a-a4e2-0692e4f2acd2
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fccfd3a5-4cb5-5d4c-b3ec-d237d7b2218f
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 39f0023d-6a25-56b5-b473-1fc7c2a08135
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6154f002-e827-599d-9876-35b585f0c0aa
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e017c26-ee26-544f-856a-39857ce5b153
+		summarizeBy: none
+		sourceColumn: CostCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c1b879a-1da7-5c1b-9dc4-15c2af47977e
+		summarizeBy: none
+		sourceColumn: StartDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastPostedDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16941fd1-b4ad-5441-94b8-c32d7cf5578b
+		summarizeBy: none
+		sourceColumn: LastPostedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostStatus
+		dataType: string
+		lineageTag: 7db876fa-aa27-54ea-80bc-55aa7770e898
+		summarizeBy: none
+		sourceColumn: CostStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 26808e55-70c0-5ef7-ac06-b75439f32956
+		summarizeBy: sum
+		sourceColumn: BudgetAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommittedAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f1665605-f9d7-5a29-a2de-bf3fd2114653
+		summarizeBy: sum
+		sourceColumn: CommittedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a0503491-1f7a-5222-84a9-aeedfc562f3e
+		summarizeBy: sum
+		sourceColumn: ActualAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column VarianceAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 67d45ad5-c032-5972-98fe-5704a6c0e05e
+		summarizeBy: sum
+		sourceColumn: VarianceAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOverBudget
+		dataType: boolean
+		lineageTag: 5742a0d8-853a-5e9f-9299-ef7009dfb648
+		summarizeBy: none
+		sourceColumn: IsOverBudget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Construction Cost' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactConstructionCost"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

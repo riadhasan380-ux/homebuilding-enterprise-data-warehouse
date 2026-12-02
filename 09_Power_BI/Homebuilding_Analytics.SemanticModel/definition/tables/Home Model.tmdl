@@ -1,0 +1,131 @@
+table 'Home Model'
+	lineageTag: 397cc724-26eb-5bb1-a264-ee321db09cda
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 366aeab7-6493-59ac-99c7-b3aadea3cdab
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelCode
+		dataType: string
+		lineageTag: 8e94655f-4fe4-514e-981f-4883ea8eeeed
+		summarizeBy: none
+		sourceColumn: ModelCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: 13dcbbd1-c20f-5c54-9038-198b47bfe0a3
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Series
+		dataType: string
+		lineageTag: e42baa7b-ac62-5df2-ae73-3706b8a87c44
+		summarizeBy: none
+		sourceColumn: Series
+
+		annotation SummarizationSetBy = Automatic
+
+	column SquareFeet
+		dataType: int64
+		formatString: 0
+		lineageTag: 56f4cf1b-6da6-51e8-8153-85eba23cee76
+		summarizeBy: none
+		sourceColumn: SquareFeet
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeBand
+		dataType: string
+		lineageTag: 9829d709-30be-50b3-8af0-937f4e4f25be
+		summarizeBy: none
+		sourceColumn: SizeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bedrooms
+		dataType: int64
+		formatString: 0
+		lineageTag: bac91ec5-d518-5eee-9d5d-ddf7b3407d5b
+		summarizeBy: none
+		sourceColumn: Bedrooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bathrooms
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed234e52-1f61-5f6a-9020-7ff20c4bc1e4
+		summarizeBy: sum
+		sourceColumn: Bathrooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stories
+		dataType: int64
+		formatString: 0
+		lineageTag: 948a829b-663c-5dcc-aa00-a10b5db7c5c8
+		summarizeBy: none
+		sourceColumn: Stories
+
+		annotation SummarizationSetBy = Automatic
+
+	column GarageSpaces
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d538bbb-ec7c-55b2-95a9-6fc94260b921
+		summarizeBy: none
+		sourceColumn: GarageSpaces
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntroducedDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 63393dfd-328c-5c97-ac8b-1880a6185f69
+		summarizeBy: none
+		sourceColumn: IntroducedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RetiredDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fa4ea607-e093-5092-86f3-0f0f13306681
+		summarizeBy: none
+		sourceColumn: RetiredDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsActive
+		dataType: boolean
+		lineageTag: 6a351b27-f082-56c7-941e-3cbaa7c8f0dc
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Home Model' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_HomeModel"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

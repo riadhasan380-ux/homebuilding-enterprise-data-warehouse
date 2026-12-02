@@ -1,0 +1,88 @@
+table Vendor
+	lineageTag: 52f3fa4a-03ad-5553-ab22-0de69b8a26cf
+
+	column VendorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2851af62-8c92-557f-8507-53547b2694ee
+		summarizeBy: none
+		sourceColumn: VendorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorNumber
+		dataType: string
+		lineageTag: a7008ba6-b222-5519-9eb0-09a6c5140729
+		summarizeBy: none
+		sourceColumn: VendorNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		lineageTag: 9810a8e5-52e5-5a90-9d98-9425edb3a874
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trade
+		dataType: string
+		lineageTag: c0d13aea-9242-5305-9151-d1fbf7e30443
+		summarizeBy: none
+		sourceColumn: Trade
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionName
+		dataType: string
+		lineageTag: 231efd3a-31ba-5d88-a2b7-75ad9738d72a
+		summarizeBy: none
+		sourceColumn: DivisionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: c8acb48f-9cb9-50fd-bf89-89df95087657
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: fdd4b5bb-626f-575a-bc24-adfeb2c89c1f
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: string
+		lineageTag: 413798d7-65cc-5001-973c-1a320fe8f283
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		lineageTag: a2dc1f4a-572c-55e9-a9f7-dc40b025c491
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vendor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_Vendor"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

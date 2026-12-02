@@ -1,0 +1,31 @@
+SQL Agent job test (sandbox, SQL Server 2025 Developer on Linux, Agent enabled with mssql-conf), 2026-12-02T21:44Z
+
+== 1. Run 08_Optional_SQL_Agent_Job.sql (twice, to check it can be rerun)
+Changed database context to 'msdb'.
+Changed database context to 'msdb'.
+exit 0
+JobName enabled step_name database_name command retry_attempts retry_interval
+------- ------- --------- ------------- ------- -------------- --------------
+Homebuilding_Analytics - Nightly incremental load 1 Run incremental pipeline Homebuilding_Analytics EXEC etl.usp_RunPipeline @LoadType = 'Incremental', @ShowSummary = 0; 1 15
+ScheduleName freq_type freq_interval active_start_time enabled
+------------ --------- ------------- ----------------- -------
+Homebuilding_Analytics - daily 02:30 4 1 23000 1
+MaxBatchBefore
+--------------
+7
+
+== 2. Start the job now (sp_start_job) and wait for it
+Job 'Homebuilding_Analytics - Nightly incremental load' started successfully.
+step_id step_name Status run_date run_time run_duration Message
+------- --------- ------ -------- -------- ------------ -------
+1 Run incremental pipeline Succeeded 20261202 154407 4 Executed as user: NT AUTHORITY\NETWORK SERVICE. The step succeeded.
+0 (Job outcome) Succeeded 20261202 154407 4 The job succeeded.  The Job was invoked by User sa.  The last step to run was step 1 (Run incremental pipeline).
+BatchID LoadType Status Seconds Notes
+------- -------- ------ ------- -----
+8 Incremental Succeeded 4.1 NULL
+7 Incremental Succeeded .6 Test: run after a dead session
+
+== 3. Data tests after the job's batch
+Suite Tests Passed Failed
+----- ----- ------ ------
+Data 103 103 0

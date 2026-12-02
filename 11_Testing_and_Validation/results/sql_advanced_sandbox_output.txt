@@ -1,0 +1,100 @@
+Changed database context to 'Homebuilding_Analytics'.
+DivisionName StreakStart StreakEnd Months
+------------ ----------- --------- ------
+Charlotte 2023-06-01 2024-05-01 12
+Nashville 2024-01-01 2024-10-01 10
+Houston 2023-07-01 2024-03-01 9
+Phoenix 2024-07-01 2025-03-01 9
+Atlanta 2021-01-01 2021-08-01 8
+TimesOnMarket Homes
+------------- -----
+1 5305
+2 568
+3 36
+CohortQuarter Contracts ClosedBy90Pct ClosedBy180Pct ClosedBy365Pct CancelledPct
+------------- --------- ------------- -------------- -------------- ------------
+2025-01-01 239 48.5 52.7 90.4 9.6
+2025-04-01 265 41.5 49.1 92.1 7.9
+2025-07-01 233 45.1 53.2 92.3 7.7
+2025-10-01 208 50.0 57.2 93.8 6.3
+Released Started SoldLive Closed
+-------- ------- -------- ------
+866 866 865 862
+Series P25 Median P75
+------ --- ------ ---
+Townhome 144.0 153.0 163.0
+Villa 147.0 156.0 165.0
+Classic 157.0 167.0 178.0
+Signature 187.0 199.0 211.0
+Estate 249.0 261.0 274.5
+n PearsonR
+- --------
+5536 0.02763373664559815
+SlopePerMonth
+-------------
+340271
+Class Vendors SpendM
+----- ------- ------
+A (first 80%) 171 200.7
+B (next 15%) 67 37.6
+C (last 5%) 57 12.6
+OptionA OptionB ContractsWithBoth
+------- ------- -----------------
+Kitchen Cabinet Upgrade - Level 2 Quartz Countertops - Kitchen 84
+Quartz Countertops - Kitchen Smart Home Automation Package 84
+Luxury Vinyl Plank - Main Living Areas Ceiling Fan Prewire 82
+Luxury Vinyl Plank - Main Living Areas Stainless Appliance Package - Level 2 80
+Kitchen Cabinet Upgrade - Level 2 Ceiling Fan Prewire 80
+Recessed Can Light Extended Covered Patio 79
+Quartz Countertops - Kitchen Stainless Appliance Package - Level 2 77
+Luxury Vinyl Plank - Main Living Areas Extended Covered Patio 76
+Kitchen Cabinet Upgrade - Level 2 Recessed Can Light 75
+Recessed Can Light Ceiling Fan Prewire 75
+AsOf FullName AddressLine1 City
+---- -------- ------------ ----
+As of 2026-06-30 Ana Powell 1043 Amber Sky Street McDonough
+Current Ana Powell 453 Winter Wheat Lane Alpharetta
+DivisionAtSale DivisionToday Contracts
+-------------- ------------- ---------
+Houston Dallas-Fort Worth 58
+Series 2020 2021 2022 2023 2024 2025 2026
+------ ---- ---- ---- ---- ---- ---- ----
+Classic 388 613 396 338 377 374 323
+Estate 11 17 31 51 39 33 20
+Signature 286 404 316 258 296 261 220
+Townhome 99 169 155 126 119 156 165
+Villa 7 23 22 27 55 121 152
+TableName RowsSince2026
+--------- -------------
+FactSales 880
+JSON_F52E2B61-18A1-11d1-B105-00805F49916B
+-----------------------------------------
+{"ContractNumber":"SC-2020-000001","SaleStatus":"Closed","NetSalesPrice":521450.00,"buyer":{"name":"Javier Olson","city":"Parker"},"options":[{"option":"240V EV Charger Outlet in Garage","price":1395.00}]}
+TableName RejectReason ColumnName RawValue
+--------- ------------ ---------- --------
+Customer Missing required CustomerNumber CustomerID 900000001
+DivisionName Closings Revenue GrossMarginPct
+------------ -------- ------- --------------
+Houston 49 25347125.00 .2528
+ErrorNumber ErrorMessage
+----------- ------------
+50500 That plan is not offered in that community.
+YearMonthKey DivisionKey Closings Revenue
+------------ ----------- -------- -------
+202611 10 7 4132115.00
+202611 14 6 3318315.00
+202611 7 5 2981905.00
+BucketStart Contracts
+----------- ---------
+2026-09-28 32
+2026-10-12 33
+2026-10-26 22
+2026-11-09 32
+2026-11-23 12
+HomeCode PlannedCompletionDate ActualCompletionDate LaterOfPlanAndActual PlanVsActual
+-------- --------------------- -------------------- -------------------- ------------
+OKC-05-L037 2026-11-01 2026-11-13 2026-11-13 differs
+OKC-05-L032 2026-09-02 2026-09-04 2026-09-04 differs
+OKC-05-L031 2026-07-01 2026-07-06 2026-07-06 differs
+OKC-05-L030 2026-11-13 2026-11-11 2026-11-13 differs
+OKC-05-L026 2026-06-19 2026-06-26 2026-06-26 differs

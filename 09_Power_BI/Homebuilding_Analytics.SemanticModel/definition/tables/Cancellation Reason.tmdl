@@ -1,0 +1,40 @@
+table 'Cancellation Reason'
+	lineageTag: ed847ded-d80c-5b65-988a-499131bbae5e
+
+	column CancellationReasonKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 598a256a-396a-59c3-afea-ac76744dbaec
+		summarizeBy: none
+		sourceColumn: CancellationReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationReason
+		dataType: string
+		lineageTag: 8718cc0f-124d-573a-8589-965b2b4d7146
+		summarizeBy: none
+		sourceColumn: CancellationReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationCategory
+		dataType: string
+		lineageTag: b4781510-6a85-559a-9d6f-1c98f83e2c25
+		summarizeBy: none
+		sourceColumn: CancellationCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cancellation Reason' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_CancellationReason"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

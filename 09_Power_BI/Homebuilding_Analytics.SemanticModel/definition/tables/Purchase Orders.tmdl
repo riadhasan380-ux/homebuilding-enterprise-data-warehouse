@@ -1,0 +1,195 @@
+table 'Purchase Orders'
+	lineageTag: 8cc564ce-c9bc-5dc4-8611-e0f14df7ac15
+
+	measure 'PO Spend' = SUM('Purchase Orders'[POAmount])
+		formatString: $#,0
+		displayFolder: Purchasing
+		lineageTag: 75da0f98-a155-5419-a2fa-bbf330c7a1ff
+
+	measure 'Variance PO Spend' = CALCULATE([PO Spend], 'Purchase Orders'[IsVariancePO] = TRUE())
+		formatString: $#,0
+		displayFolder: Purchasing
+		lineageTag: 3e81c894-447b-5615-8837-d647dcca32e2
+
+	measure 'Variance % of Original' = DIVIDE([Variance PO Spend], CALCULATE([PO Spend], 'Purchase Orders'[IsVariancePO] = FALSE()))
+		formatString: 0.00%
+		displayFolder: Purchasing
+		lineageTag: cb326e3a-d632-5a35-8b39-dd1f0dbbd5b5
+
+	measure 'PO On-Time %' = DIVIDE(CALCULATE(COUNTROWS('Purchase Orders'), 'Purchase Orders'[IsOnTime] = TRUE()), CALCULATE(COUNTROWS('Purchase Orders'), NOT ISBLANK('Purchase Orders'[IsOnTime])))
+		formatString: 0.0%
+		displayFolder: Purchasing
+		lineageTag: 32739e87-feb7-5eea-a892-d33f497a68da
+
+	measure 'Avg Days Late' = AVERAGE('Purchase Orders'[CompletionDaysLate])
+		formatString: 0.0
+		displayFolder: Purchasing
+		lineageTag: 89d74e2a-fe91-5ded-9ccf-ab63ab133286
+
+	column POID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19b65d27-513e-5661-b0bc-b6f424c8d088
+		summarizeBy: none
+		sourceColumn: POID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		lineageTag: 6b41ad34-4388-51fb-920f-ecee34f2c2a2
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2084d85e-c861-584d-8ca7-0ca7459e585f
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f23c883f-8ef3-5f44-bc63-7aaf39e62306
+		summarizeBy: none
+		sourceColumn: VendorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13ea3b42-4d29-5bb9-8cd4-0c44f6b07417
+		summarizeBy: none
+		sourceColumn: CostCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84bb2504-fefb-5afb-a8d0-a5be3a72d9b6
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 308db51a-9571-5dec-9f10-bc9049387823
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55b4856f-2f74-5797-b95e-bf7eb8dc4dca
+		summarizeBy: none
+		sourceColumn: IssueDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledCompletionDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ec4977f-879b-5d7d-80d1-8caba225f71f
+		summarizeBy: none
+		sourceColumn: ScheduledCompletionDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualCompletionDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a481bf0-5643-5b66-a21e-39f85605ae6d
+		summarizeBy: none
+		sourceColumn: ActualCompletionDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column POType
+		dataType: string
+		lineageTag: d0763867-8da6-5c29-b21b-4b6692307516
+		summarizeBy: none
+		sourceColumn: POType
+
+		annotation SummarizationSetBy = Automatic
+
+	column VarianceReason
+		dataType: string
+		lineageTag: 3c9e05e7-9bd8-5707-9530-fc281dbf4ff6
+		summarizeBy: none
+		sourceColumn: VarianceReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column POStatus
+		dataType: string
+		lineageTag: 3492e691-22f9-5365-b433-adfab8c839f0
+		summarizeBy: none
+		sourceColumn: POStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column POAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a88b405-7b02-5c46-8d95-b8489b0be9ab
+		summarizeBy: sum
+		sourceColumn: POAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsVariancePO
+		dataType: boolean
+		lineageTag: d5cd2898-5116-5948-8c62-4a8a13a06c4c
+		summarizeBy: none
+		sourceColumn: IsVariancePO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletionDaysLate
+		dataType: int64
+		formatString: 0
+		lineageTag: 6af6d9a3-2cec-5417-b307-8ef23487025c
+		summarizeBy: none
+		sourceColumn: CompletionDaysLate
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOnTime
+		dataType: boolean
+		lineageTag: d4fbefc6-b3ff-57f5-a719-a5b487e615cc
+		summarizeBy: none
+		sourceColumn: IsOnTime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Purchase Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactPurchaseOrder"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

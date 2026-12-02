@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Server","Database","Date","Division","Community","Home Model","Home","Customer","Sales Rep","Sale Profile","Cancellation Reason","Vendor","Cost Category","Milestone Type","Inventory Status","Payment Type","Sales","Construction Cost","Price Changes","Inventory Snapshot","Payments","Purchase Orders","Milestones"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table Division
+ref table Community
+ref table 'Home Model'
+ref table Home
+ref table Customer
+ref table 'Sales Rep'
+ref table 'Sale Profile'
+ref table 'Cancellation Reason'
+ref table Vendor
+ref table 'Cost Category'
+ref table 'Milestone Type'
+ref table 'Inventory Status'
+ref table 'Payment Type'
+ref table Sales
+ref table 'Construction Cost'
+ref table 'Price Changes'
+ref table 'Inventory Snapshot'
+ref table Payments
+ref table 'Purchase Orders'
+ref table Milestones
+
+ref cultureInfo en-US
+

@@ -1,0 +1,187 @@
+relationship 74cf04c9-4a74-5e16-af2a-5dee7b5945df
+	fromColumn: Sales.CloseDateKey
+	toColumn: Date.DateKey
+
+relationship c9d21530-5564-559f-a1cf-82bb86818a76
+	isActive: false
+	fromColumn: Sales.ContractDateKey
+	toColumn: Date.DateKey
+
+relationship 19504a22-3598-5ab3-8326-238f1de97861
+	isActive: false
+	fromColumn: Sales.CancellationDateKey
+	toColumn: Date.DateKey
+
+relationship 82d9ded9-db5c-5137-a18a-e096ad12ed56
+	fromColumn: Sales.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship 42960c96-0f58-54be-b307-1baba78c9a88
+	fromColumn: Sales.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship b1ba0a52-e9f7-5d6f-b716-750a4c88a677
+	fromColumn: Sales.HomeModelKey
+	toColumn: 'Home Model'.HomeModelKey
+
+relationship 8338a439-b1b2-53fd-9641-a24bc67b15a6
+	fromColumn: Sales.HomeKey
+	toColumn: Home.HomeKey
+
+relationship fde9ee12-e2f2-5151-b261-fe7a4a03090d
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship b5349330-160b-53c6-8a16-bded36b79e21
+	fromColumn: Sales.SalesRepKey
+	toColumn: 'Sales Rep'.SalesRepKey
+
+relationship 667950e9-aa0c-566f-9b48-1d3f0a94c195
+	fromColumn: Sales.SaleProfileKey
+	toColumn: 'Sale Profile'.SaleProfileKey
+
+relationship df4b52cc-9b39-5376-b667-722c3b793820
+	fromColumn: Sales.CancellationReasonKey
+	toColumn: 'Cancellation Reason'.CancellationReasonKey
+
+relationship 9856e40c-fcf4-5801-b2b9-7a35cec3b3e7
+	fromColumn: 'Construction Cost'.LastPostedDateKey
+	toColumn: Date.DateKey
+
+relationship 0293d03f-2b67-5b86-a5bf-ae134f0e40ef
+	fromColumn: 'Construction Cost'.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship 638b35e4-74c8-5855-83ba-ef6e43ffe233
+	fromColumn: 'Construction Cost'.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship eeb18918-3b6e-511c-b555-11c592f5b85e
+	fromColumn: 'Construction Cost'.HomeModelKey
+	toColumn: 'Home Model'.HomeModelKey
+
+relationship 2e67d7f6-ef61-5c00-a607-905657bfffc4
+	fromColumn: 'Construction Cost'.HomeKey
+	toColumn: Home.HomeKey
+
+relationship ec12e3b7-cc90-564f-a8e7-f5cc0e88bafa
+	fromColumn: 'Construction Cost'.CostCategoryKey
+	toColumn: 'Cost Category'.CostCategoryKey
+
+relationship 3289e5dc-6c64-5d56-99a5-0228bc1bb262
+	fromColumn: 'Price Changes'.EffectiveDateKey
+	toColumn: Date.DateKey
+
+relationship eb563373-daea-59c3-9418-9e95588525ef
+	fromColumn: 'Price Changes'.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship 665b2c80-f81d-52e3-8b2d-da90ab4cf6f2
+	fromColumn: 'Price Changes'.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship a5ac6717-3d8f-5a0e-8b69-af909641c99d
+	fromColumn: 'Price Changes'.HomeModelKey
+	toColumn: 'Home Model'.HomeModelKey
+
+relationship fab215bd-9a53-5b25-9b4c-98dc4726f4a5
+	fromColumn: 'Inventory Snapshot'.SnapshotDateKey
+	toColumn: Date.DateKey
+
+relationship 4c62327c-f3c7-51f7-b0b8-cf585430b534
+	fromColumn: 'Inventory Snapshot'.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship a6637e3f-b23a-5015-975e-bcb5896cc11e
+	fromColumn: 'Inventory Snapshot'.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship 8cd5155c-2f8b-5c49-85c4-35d78712b031
+	fromColumn: 'Inventory Snapshot'.HomeModelKey
+	toColumn: 'Home Model'.HomeModelKey
+
+relationship 1a4938ff-67ee-5991-a5a8-691ee123c6c1
+	fromColumn: 'Inventory Snapshot'.HomeKey
+	toColumn: Home.HomeKey
+
+relationship 1b0af636-da42-5400-932e-7ebb915d02dc
+	fromColumn: 'Inventory Snapshot'.InventoryStatusKey
+	toColumn: 'Inventory Status'.InventoryStatusKey
+
+relationship 34eb3c80-dfda-51fe-8807-3ea5242e5820
+	fromColumn: Payments.PaymentDateKey
+	toColumn: Date.DateKey
+
+relationship 28b18cdc-8b68-5772-b1cc-ca2c69ea43ff
+	isActive: false
+	fromColumn: Payments.DueDateKey
+	toColumn: Date.DateKey
+
+relationship b7286362-ed6c-59f8-b97b-8f12982f0ad8
+	fromColumn: Payments.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship a8fd8d4d-fd0b-5f63-a18d-08359c4f08de
+	fromColumn: Payments.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship da74f2a9-bd04-572a-a49d-76451de391d3
+	fromColumn: Payments.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 1f5cc601-4550-5295-be30-a575975760fd
+	fromColumn: Payments.PaymentTypeKey
+	toColumn: 'Payment Type'.PaymentTypeKey
+
+relationship cc1372c9-25ed-53c6-b789-e29fd0e7a56c
+	fromColumn: 'Purchase Orders'.IssueDateKey
+	toColumn: Date.DateKey
+
+relationship 48908036-2dfd-5370-9025-8e3547ea8dbe
+	fromColumn: 'Purchase Orders'.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship 1a1f6c06-0346-5cca-a3f3-dfee143f92ff
+	fromColumn: 'Purchase Orders'.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship 57541047-2ccb-59f4-ba7b-72c8a517ad89
+	fromColumn: 'Purchase Orders'.HomeKey
+	toColumn: Home.HomeKey
+
+relationship d465627d-ea80-5a04-b211-8142bb588e3d
+	fromColumn: 'Purchase Orders'.VendorKey
+	toColumn: Vendor.VendorKey
+
+relationship 94cf2f08-5b3d-54cc-9a94-0bd90602db1a
+	fromColumn: 'Purchase Orders'.CostCategoryKey
+	toColumn: 'Cost Category'.CostCategoryKey
+
+relationship bfd79ccd-259b-5120-8115-87c060f83fb8
+	fromColumn: Milestones.ActualDateKey
+	toColumn: Date.DateKey
+
+relationship 1136f61d-c1ea-5f3b-93b8-0b1b4ad9eb63
+	fromColumn: Milestones.DivisionKey
+	toColumn: Division.DivisionKey
+
+relationship 149804fd-250e-5754-a51e-d0252242ef3a
+	fromColumn: Milestones.CommunityKey
+	toColumn: Community.CommunityKey
+
+relationship 1bddf510-9af0-5b17-92b5-44e0962e205b
+	fromColumn: Milestones.HomeModelKey
+	toColumn: 'Home Model'.HomeModelKey
+
+relationship a4a9deee-de7c-51db-b8bb-a1bae21fc9b1
+	fromColumn: Milestones.HomeKey
+	toColumn: Home.HomeKey
+
+relationship 3e581967-282a-5a0a-b749-8e479eb4d5e0
+	fromColumn: Milestones.VendorKey
+	toColumn: Vendor.VendorKey
+
+relationship 5c4e89a1-990f-514d-91e4-28f4bf408ac2
+	fromColumn: Milestones.MilestoneTypeKey
+	toColumn: 'Milestone Type'.MilestoneTypeKey
+

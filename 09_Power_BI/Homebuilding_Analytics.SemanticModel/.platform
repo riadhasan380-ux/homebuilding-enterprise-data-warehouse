@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Homebuilding_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "859a4c51-3ad5-5d26-81c1-fb4279436b4e"
+  }
+}

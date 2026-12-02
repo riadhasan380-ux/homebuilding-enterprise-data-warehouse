@@ -1,0 +1,219 @@
+table Date
+	lineageTag: fd8080e8-6900-5638-b4e5-01aa6689a8b3
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35819f50-ed51-51a3-a303-303e9af14958
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 3dabec4a-641e-5fed-b78e-69f32b36bc21
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 46f0ec40-5917-5e58-b162-d80b10f56693
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: d1810d4f-d484-5591-ac8f-327791a59f1e
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		dataType: string
+		lineageTag: e4d598e5-2783-5cd9-9e91-8c10b81ff673
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: b52c0842-d89c-56a5-8e62-d532933642fb
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: a6d896ec-1598-5bc2-b159-27443a819662
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShortName
+		dataType: string
+		lineageTag: dd6ca9fe-59a8-564b-bf0c-e7b9a8e4413d
+		summarizeBy: none
+		sourceColumn: MonthShortName
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: ba246481-b830-522f-9dfb-4a96d1c673b0
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d4ec272-dd74-54d5-8c8f-93efaf928241
+		summarizeBy: none
+		sourceColumn: YearMonthKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0fd0b033-f22d-59b8-99c0-89fcd60fb54e
+		summarizeBy: none
+		sourceColumn: MonthStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthEndDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 84e69041-fdba-5d8c-ad1a-87d024767ac8
+		summarizeBy: none
+		sourceColumn: MonthEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsMonthEnd
+		dataType: boolean
+		lineageTag: 87bf57ac-8a1c-5b71-bce4-3082247cea11
+		summarizeBy: none
+		sourceColumn: IsMonthEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 2765f49e-40d1-54b6-b645-f84c3a52ab7f
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: aafddd43-5bc4-5507-8c77-ad2bc448eaf2
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 0beab40a-58ba-5f97-9190-a58eae0160a5
+		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		lineageTag: a8ba1c61-5d76-5b10-ad42-fa6dd93aedc7
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISOWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bac6f7f-11e9-58df-b6bc-6949870cecbd
+		summarizeBy: none
+		sourceColumn: ISOWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellingSeason
+		dataType: string
+		lineageTag: c59aed7f-5ab4-5ffa-8f25-2045df95f308
+		summarizeBy: none
+		sourceColumn: SellingSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsUSHoliday
+		dataType: boolean
+		lineageTag: 99b29cca-2399-5c13-b088-08a38a2d2a2c
+		summarizeBy: none
+		sourceColumn: IsUSHoliday
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		lineageTag: 144c40fa-fdef-5b96-b1d9-efa2e9cb500c
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: 4cb00761-e597-59bf-8823-841a95f29c13
+
+		level Year
+			lineageTag: 80807581-d057-5f71-bcaa-8d07c1473d46
+			column: Year
+
+		level Quarter
+			lineageTag: e90e895a-9825-5616-911a-e2b05811fa42
+			column: Quarter
+
+		level MonthShortName
+			lineageTag: 4fb64636-f17f-56be-81ae-f451cb308162
+			column: MonthShortName
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_Date"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

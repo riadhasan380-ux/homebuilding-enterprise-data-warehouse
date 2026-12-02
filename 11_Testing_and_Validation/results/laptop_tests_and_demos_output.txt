@@ -1,0 +1,862 @@
+-- 00_Run_Tests_And_Demos.sql, run in SSMS 22 on the same laptop right after the build above, 2026-12-02. Copied from the results pane (text mode); whitespace normalized as above.
+
+--- 1. Incremental load demo
+Item ID1 ID2 Note
+ClosingSale 5832 5630 Buyer before: 1043 Amber Sky Street, McDonough / (770) 555-0198
+PriceIncrease 57 106 NULL
+SpecHome 6063 120 NULL
+TransferRep 178 2 Rep before: Houston
+VendorRenewal 132 NULL NULL
+
+Source changes applied.
+CheckID CheckName Violations Result
+1 Contract signed before the community opened (non-model) 0 PASS
+2 Any business date after the snapshot date 0 PASS
+3 Cancellation not between contract date and scheduled closing 0 PASS
+4 Cancelled contract without a cancellation record 0 PASS
+5 Closed before construction was completed 0 PASS
+6 Resale signed before the previous contract was cancelled 0 PASS
+7 Contract base price differs from the price effective on the contract date 0 PASS
+8 Consecutive price-history rows with the same price 0 PASS
+9 Sales rep not employed on the contract date 0 PASS
+10 Closed sale where completed inflows <> net sales price 0 PASS
+11 Refund larger than deposits paid 0 PASS
+12 Contract options amount <> sum of its design selections 0 PASS
+13 Buyer selection dated before its contract or after its cancellation 0 PASS
+14 Milestone actual dates out of sequence 0 PASS
+15 Completion date on home <> final milestone actual date 0 PASS
+16 Final cost posted before the related milestone was reached 0 PASS
+17 Variance PO on a category that is not final 0 PASS
+18 Inventory status periods overlap or leave gaps 0 PASS
+19 Current inventory status disagrees with the contract status 0 PASS
+20 Closed non-investor buyer whose address is not the home address 0 PASS
+21 ModifiedDate earlier than CreatedDate (transaction tables) 0 PASS
+22 CreatedDate after the snapshot date 0 PASS
+
+BatchID LoadType Status ChangesSinceBatchID DurationSeconds
+2 Incremental Succeeded 1 61.528000
+
+Layer Steps RowsRead RowsInserted RowsUpdated RowsDeleted RowsRejected RowsDuplicate Seconds
+Extract 25 274 274 NULL NULL NULL NULL 2.563000
+ODS 25 274 7 9 NULL 0 0 36.332000
+DW Dimension 7 13104 1 2 NULL NULL NULL 6.733000
+DW Fact 8 21 5011 2 5008 NULL NULL 12.890000
+Control 1 NULL NULL 25 NULL NULL NULL 0.011000
+
+SourceTableName LowWatermark HighWatermark RowsExtracted
+CancellationReason 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 10
+Community 2026-11-22 08:55:00.000 2026-12-02 16:09:26.867 2
+CommunityHomeModel 2026-11-22 08:55:00.000 2026-11-22 09:00:00.000 6
+ConstructionCost 2026-11-30 15:55:00.000 2026-11-30 16:00:00.000 48
+ConstructionMilestone 2026-11-30 16:55:00.000 2026-11-30 17:00:00.000 10
+CostCategory 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 8
+Customer 2026-11-29 15:56:00.000 2026-12-02 16:09:26.414 3
+CustomerPayment 2026-11-30 11:55:00.000 2026-12-02 16:09:26.617 5
+DesignOption 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 78
+DesignOptionCategory 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 10
+DesignSelection 2026-11-30 11:45:00.000 2026-11-30 11:50:00.000 1
+Division 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 20
+Employee 2026-11-23 16:55:00.000 2026-12-02 16:09:27.305 2
+Home 2026-11-30 08:55:00.000 2026-11-30 09:00:00.000 2
+HomeInventory 2026-11-30 08:55:00.000 2026-12-02 16:09:26.728 7
+HomeModel 2024-03-30 23:55:00.000 2024-03-31 00:00:00.000 1
+HomePriceHistory 2026-11-18 13:55:00.000 2026-12-02 16:09:27.792 2
+MilestoneType 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 8
+PaymentType 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 5
+PurchaseOrder 2026-11-30 09:55:00.000 2026-11-30 10:00:00.000 32
+Region 2019-11-15 08:55:00.000 2019-11-15 09:00:00.000 5
+SalesCancellation 2026-11-28 14:55:00.000 2026-11-28 15:00:00.000 1
+SalesRepresentative 2026-06-26 09:55:00.000 2026-12-02 16:09:27.646 2
+SalesTransaction 2026-11-30 15:49:00.000 2026-12-02 16:09:26.493 3
+Vendor 2025-12-14 10:55:00.000 2026-12-02 16:09:28.496 3
+
+StepName RowsRead RowsInserted RowsUpdated RowsDeleted Message
+Load reference dimensions NULL 0 1 NULL NULL
+Load DimCustomer (SCD2) 6229 1 1 NULL Type 1 rows updated: 1; Type 2 new versions: 1; new members: 1
+Load FactSales 2 1 1 NULL NULL
+Load FactPriceChange 8 1 0 NULL NULL
+Load FactPayment 6 2 1 NULL NULL
+Load FactInventorySnapshot NULL 5007 NULL 5008 Rebuilt month-ends 2026-04-30 to 2026-11-30
+
+Measure Before After
+Nov-2026 inventory snapshot rows 535 534
+FactSales rows 6447 6448
+Closed sales in FactSales 5535 5536
+FactPriceChange rows 7987 7988
+DimCustomer rows 6229 6231
+DimCommunity rows 121 122
+DimEmployee rows 630 631
+
+CustomerKey CustomerID FullName Phone AddressLine1 City EffectiveFrom EffectiveTo IsCurrent SalesOnThisVersion
+4700 5630 Ana Powell (770) 555-0105 1043 Amber Sky Street McDonough 1900-01-01 00:00:00.000 2026-12-02 16:09:26.385 0 SC-2026-005832
+6229 5630 Ana Powell (770) 555-0105 453 Winter Wheat Lane Alpharetta 2026-12-02 16:09:26.385 9999-12-31 00:00:00.000 1 NULL
+
+CommunityKey CommunityName HOAMonthlyFee EffectiveFrom EffectiveTo IsCurrent SalesOnThisVersion
+120 Oak Crossing 90.00 1900-01-01 00:00:00.000 2026-12-02 16:09:26.867 0 30
+121 Oak Crossing 105.00 2026-12-02 16:09:26.867 9999-12-31 00:00:00.000 1 0
+
+EmployeeKey FullName DivisionName ManagerName PrimaryCommunityName EffectiveFrom EffectiveTo IsCurrent SalesOnThisVersion
+180 Madison Kennedy Houston Linh Bennett Thistle Hollow 1900-01-01 00:00:00.000 2026-12-02 16:09:27.305 0 58
+630 Madison Kennedy Dallas-Fort Worth Miguel Reed Sun Bend 2026-12-02 16:09:27.305 9999-12-31 00:00:00.000 1 0
+
+ContractNumber SaleStatus ContractDateKey ActualCloseDateKey NetSalesPrice IncentiveAmount HomeCost GrossProfit IsClosed IsBacklog DW_InsertedBatchID DW_UpdatedBatchID
+SC-2026-005832 Closed 20260402 20261130 485450.00 25900.00 288747.71 196702.29 1 0 1 2
+SC-2026-006448 Pending 20261130 -1 643300.00 40.00 NULL NULL 0 1 2 2
+
+CommunityName ModelName EffectiveDateKey BasePrice PreviousBasePrice PriceChangeAmount PriceChangePct DaysSincePreviousChange ChangeReason
+Hidden Vista The Fenwick Row 20261130 455900.00 447000.00 8900.00 0.0199 39 Market Adjustment
+Hidden Vista The Fenwick Row 20261022 447000.00 433500.00 13500.00 0.0311 300 Market Adjustment
+
+--- 2. Data tests
+Category Tests Passed Failed
+Row counts 36 36 0
+Duplicates 5 5 0
+Referential integrity 6 6 0
+Reconciliation 34 34 0
+SCD Type 2 7 7 0
+Data quality 8 8 0
+Business rules 7 7 0
+
+TestResultID Category TestName Expected Actual Result
+1 Row counts src.Region rows = ods.Region rows 5 5 PASS
+2 Row counts src.Division rows = ods.Division rows 20 20 PASS
+3 Row counts src.CancellationReason rows = ods.CancellationReason rows 10 10 PASS
+4 Row counts src.PaymentType rows = ods.PaymentType rows 5 5 PASS
+5 Row counts src.CostCategory rows = ods.CostCategory rows 8 8 PASS
+6 Row counts src.MilestoneType rows = ods.MilestoneType rows 8 8 PASS
+7 Row counts src.DesignOptionCategory rows = ods.DesignOptionCategory rows 10 10 PASS
+8 Row counts src.DesignOption rows = ods.DesignOption rows 78 78 PASS
+9 Row counts src.HomeModel rows = ods.HomeModel rows 36 36 PASS
+10 Row counts src.Community rows = ods.Community rows 120 120 PASS
+11 Row counts src.CommunityHomeModel rows = ods.CommunityHomeModel rows 666 666 PASS
+12 Row counts src.Employee rows = ods.Employee rows 629 629 PASS
+13 Row counts src.SalesRepresentative rows = ods.SalesRepresentative rows 158 158 PASS
+14 Row counts src.Customer rows = ods.Customer rows 6229 6229 PASS
+15 Row counts src.Home rows = ods.Home rows 6070 6070 PASS
+16 Row counts src.HomePriceHistory rows = ods.HomePriceHistory rows 7988 7988 PASS
+17 Row counts src.HomeInventory rows = ods.HomeInventory rows 21211 21211 PASS
+18 Row counts src.SalesTransaction rows = ods.SalesTransaction rows 6448 6448 PASS
+19 Row counts src.SalesCancellation rows = ods.SalesCancellation rows 645 645 PASS
+20 Row counts src.DesignSelection rows = ods.DesignSelection rows 34795 34795 PASS
+21 Row counts src.CustomerPayment rows = ods.CustomerPayment rows 17269 17269 PASS
+22 Row counts src.Vendor rows = ods.Vendor rows 298 298 PASS
+23 Row counts src.PurchaseOrder rows = ods.PurchaseOrder rows 47733 47733 PASS
+24 Row counts src.ConstructionCost rows = ods.ConstructionCost rows 47840 47840 PASS
+25 Row counts src.ConstructionMilestone rows = ods.ConstructionMilestone rows 47880 47880 PASS
+26 Row counts FactSales = ods.SalesTransaction 6448 6448 PASS
+27 Row counts FactConstructionCost = ods.ConstructionCost 47840 47840 PASS
+28 Row counts FactPriceChange = ods.HomePriceHistory 7988 7988 PASS
+29 Row counts FactPayment = ods.CustomerPayment 17269 17269 PASS
+30 Row counts FactPurchaseOrder = ods.PurchaseOrder 47733 47733 PASS
+31 Row counts FactConstructionMilestone = ods.ConstructionMilestone 47880 47880 PASS
+32 Row counts FactDesignSelection = ods.DesignSelection 34795 34795 PASS
+33 Row counts Current DimCustomer members = ods.Customer 6229 6229 PASS
+34 Row counts Current DimEmployee members = ods.Employee 629 629 PASS
+35 Row counts Current DimCommunity members = ods.Community 120 120 PASS
+36 Row counts DimHome members = ods.Home 6070 6070 PASS
+37 Duplicates Duplicate customer numbers in ODS 0 0 PASS
+38 Duplicates Duplicate customer emails in ODS 0 0 PASS
+39 Duplicates Duplicate contract numbers in FactSales 0 0 PASS
+40 Duplicates Homes with more than one live (pending/closed) contract 0 0 PASS
+41 Duplicates Duplicate PO numbers in FactPurchaseOrder 0 0 PASS
+42 Referential integrity Foreign keys disabled or not trusted (src, ods, dw) 0 0 PASS
+43 Referential integrity Foreign keys defined on warehouse facts 58 58 PASS
+44 Referential integrity FactSales rows with an unknown (-1) key that should always resolve 0 0 PASS
+45 Referential integrity Cancelled flag disagrees with cancellation reason/date keys 0 0 PASS
+46 Referential integrity Design selections: customer key missing only for builder selections 0 0 PASS
+47 Referential integrity Payments whose contract is missing from FactSales 0 0 PASS
+48 Reconciliation Closed revenue: src = FactSales 2738962350.00 2738962350.00 PASS
+49 Reconciliation Total contract value (all statuses): src = FactSales 3217523680.00 3217523680.00 PASS
+50 Reconciliation Gross profit on closed sales: src = FactSales 679829243.55 679829243.55 PASS
+51 Reconciliation Actual construction cost: src = FactConstructionCost 2205209253.54 2205209253.54 PASS
+52 Reconciliation Budgeted construction cost: src = FactConstructionCost 2222544034.72 2222544034.72 PASS
+53 Reconciliation Purchase order amount: src = FactPurchaseOrder 1624113863.64 1624113863.64 PASS
+54 Reconciliation PO amount = committed amount on cost lines 1624113863.64 1624113863.64 PASS
+55 Reconciliation Signed payment amount: src = FactPayment 2898011255.00 2898011255.00 PASS
+56 Reconciliation Design option revenue: src = FactDesignSelection 208188555.00 208188555.00 PASS
+57 Reconciliation Rows that differ in any column: src.Region vs ods.Region 0 0 PASS
+58 Reconciliation Rows that differ in any column: src.Division vs ods.Division 0 0 PASS
+59 Reconciliation Rows that differ in any column: src.CancellationReason vs ods.CancellationReason 0 0 PASS
+60 Reconciliation Rows that differ in any column: src.PaymentType vs ods.PaymentType 0 0 PASS
+61 Reconciliation Rows that differ in any column: src.CostCategory vs ods.CostCategory 0 0 PASS
+62 Reconciliation Rows that differ in any column: src.MilestoneType vs ods.MilestoneType 0 0 PASS
+63 Reconciliation Rows that differ in any column: src.DesignOptionCategory vs ods.DesignOptionCategory 0 0 PASS
+64 Reconciliation Rows that differ in any column: src.DesignOption vs ods.DesignOption 0 0 PASS
+65 Reconciliation Rows that differ in any column: src.HomeModel vs ods.HomeModel 0 0 PASS
+66 Reconciliation Rows that differ in any column: src.Community vs ods.Community 0 0 PASS
+67 Reconciliation Rows that differ in any column: src.CommunityHomeModel vs ods.CommunityHomeModel 0 0 PASS
+68 Reconciliation Rows that differ in any column: src.Employee vs ods.Employee 0 0 PASS
+69 Reconciliation Rows that differ in any column: src.SalesRepresentative vs ods.SalesRepresentative 0 0 PASS
+70 Reconciliation Rows that differ in any column: src.Customer vs ods.Customer 0 0 PASS
+71 Reconciliation Rows that differ in any column: src.Home vs ods.Home 0 0 PASS
+72 Reconciliation Rows that differ in any column: src.HomePriceHistory vs ods.HomePriceHistory 0 0 PASS
+73 Reconciliation Rows that differ in any column: src.HomeInventory vs ods.HomeInventory 0 0 PASS
+74 Reconciliation Rows that differ in any column: src.SalesTransaction vs ods.SalesTransaction 0 0 PASS
+75 Reconciliation Rows that differ in any column: src.SalesCancellation vs ods.SalesCancellation 0 0 PASS
+76 Reconciliation Rows that differ in any column: src.DesignSelection vs ods.DesignSelection 0 0 PASS
+77 Reconciliation Rows that differ in any column: src.CustomerPayment vs ods.CustomerPayment 0 0 PASS
+78 Reconciliation Rows that differ in any column: src.Vendor vs ods.Vendor 0 0 PASS
+79 Reconciliation Rows that differ in any column: src.PurchaseOrder vs ods.PurchaseOrder 0 0 PASS
+80 Reconciliation Rows that differ in any column: src.ConstructionCost vs ods.ConstructionCost 0 0 PASS
+81 Reconciliation Rows that differ in any column: src.ConstructionMilestone vs ods.ConstructionMilestone 0 0 PASS
+82 SCD Type 2 DimCustomer members without exactly one current version 0 0 PASS
+83 SCD Type 2 DimEmployee members without exactly one current version 0 0 PASS
+84 SCD Type 2 DimCommunity members without exactly one current version 0 0 PASS
+85 SCD Type 2 Gaps or overlaps between consecutive versions 0 0 PASS
+86 SCD Type 2 Members whose history does not span 1900-01-01 to 9999-12-31 0 0 PASS
+87 SCD Type 2 Sales pointing at a dimension version not valid on the contract date 0 0 PASS
+88 SCD Type 2 Current customer versions that differ from the ODS 0 0 PASS
+89 Data quality Rows rejected = injected rows expected to be rejected 66 66 PASS
+90 Data quality Injected bad rows that were not rejected 0 0 PASS
+91 Data quality Rows removed as duplicates = injected duplicates 1294 1294 PASS
+92 Data quality Rejected synthetic customers that reached the ODS 0 0 PASS
+93 Data quality ODS customer phones not in (999) 999-9999 format 0 0 PASS
+94 Data quality ODS customer emails not trimmed lower case 0 0 PASS
+95 Data quality ODS customer state codes not in the state lookup 0 0 PASS
+96 Data quality ODS customer names with leading/trailing spaces 0 0 PASS
+97 Business rules Under-contract homes in snapshot 20261130 = backlog in FactSales 267 267 PASS
+98 Business rules Snapshot rows for a home on or after its closing date 0 0 PASS
+99 Business rules Closed sales missing cost, profit or close date 0 0 PASS
+100 Business rules Open or cancelled sales carrying recognized profit 0 0 PASS
+101 Business rules Sales not in exactly one of closed / cancelled / backlog 0 0 PASS
+102 Business rules Gross price - incentive <> net price 0 0 PASS
+103 Business rules DimDate has one row for every calendar day in range 4018 4018 PASS
+
+--- 3. Pipeline tests
+TestResultID Category TestName Expected Actual Result
+104 Idempotency Rows inserted/updated/deleted in ODS + warehouse on a no-change rerun 0 0 PASS
+105 Idempotency Rerun batch status Succeeded Succeeded PASS
+106 Failure and restart Pipeline raised the simulated error Simulated failure in FactSales load. Simulated failure in FactSales load. PASS
+107 Failure and restart Failed batch status Failed Failed PASS
+108 Failure and restart Watermark unchanged after the failed batch 2026-12-02 16:09:26.493 2026-12-02 16:09:26.493 PASS
+109 Failure and restart ODS has the change (ODS step committed before the failure) 13500.00 13500.00 PASS
+110 Failure and restart FactSales change rolled back in the failed batch 0 0 PASS
+111 Failure and restart Error logged in etl.ErrorLog yes yes PASS
+112 Failure and restart Restart batch status Succeeded Succeeded PASS
+113 Failure and restart FactSales has the change after the restart 13500.00 13500.00 PASS
+114 Failure and restart Total contract value src = FactSales after the restart 3217523180.00 3217523180.00 PASS
+115 Failure and restart Watermark advanced after the successful restart yes yes PASS
+116 Abandoned batch Stale Running batch marked Abandoned Abandoned Abandoned PASS
+
+--- 4. Performance tests
+TestName Variant Runs AvgElapsedMs AvgCpuMs AvgLogicalReads PlanOperators
+1. Date filter on ods.SalesTransaction A: WHERE YEAR(ContractDate) = 2025 10 13.567 13.563 63 Compute Scalar, Index Scan, Stream Aggregate, Table Insert
+1. Date filter on ods.SalesTransaction B: ContractDate >= 2025-01-01 AND < 2026-01-01 10 3.837 3.834 22 Compute Scalar, Index Seek, Stream Aggregate, Table Insert
+2. Vendor on-time by trade, 2025 POs A: no index on IssueDateKey 10 89.188 88.942 822 Clustered Index Scan, Compute Scalar, Filter, Hash Match, Merge Join, Sort, Stream Aggregate, Table Insert
+2. Vendor on-time by trade, 2025 POs B: covering index on IssueDateKey 10 58.021 57.436 57 Clustered Index Scan, Compute Scalar, Filter, Hash Match, Index Seek, Merge Join, Sort, Stream Aggregate, Table Insert
+3. Milestone delay aggregation A: rowstore only 10 300.442 299.736 628 Clustered Index Scan, Compute Scalar, Filter, Hash Match, Table Insert
+3. Milestone delay aggregation B: nonclustered columnstore 10 31.633 31.441 144 Compute Scalar, Compute Scalar [batch], Filter, Hash Match [batch], Index Scan [batch], Table Insert
+4. Current price per community/plan A: correlated MAX() subquery 10 66.303 66.271 931 Clustered Index Scan, Compute Scalar, Hash Match, Index Scan, Stream Aggregate, Table Insert
+4. Current price per community/plan B: ROW_NUMBER() window 10 65.676 65.646 895 Clustered Index Scan, Compute Scalar, Filter, Segment, Sequence Project, Sort, Table Insert
+5. dw.fn_DateKey over 17k payments A: UDF inlining disabled (hint) 10 643.414 642.413 341 Clustered Index Scan, Compute Scalar, Stream Aggregate, Table Insert
+5. dw.fn_DateKey over 17k payments B: UDF inlined (default) 10 57.936 57.724 341 Clustered Index Scan, Compute Scalar, Stream Aggregate, Table Insert
+
+BatchID LoadType Status Notes Seconds RowsExtracted
+1 Full Succeeded Initial full load with injected data-quality issues 543.3 246152
+2 Incremental Succeeded Incremental demo: late activity on 2026-11-30 61.5 274
+3 Incremental Succeeded Test: rerun with no source changes 7.0 261
+5 Incremental Succeeded Test: restart after failure 6.7 262
+7 Incremental Succeeded Test: run after a dead session 9.9 262
+
+--- 5. Business analysis
+Year GrossOrders Cancellations NetOrders CancelRatePct Closings RevenueM AvgClosingPrice GrossMarginPct
+2020 791 76 715 9.6 274 104.5 381270 19.4
+2021 1226 85 1141 6.9 1012 418.5 413534 19.4
+2022 920 149 771 16.2 1105 554.7 502028 25.2
+2023 800 120 680 15.0 697 362.3 519862 25.1
+2024 886 77 809 8.7 751 391.5 521317 25.3
+2025 945 76 869 8.0 868 467.4 538470 26.9
+2026 880 62 818 7.0 829 440.0 530775 27.8
+
+RegionName DivisionName Closings2024 Closings2025 Revenue2025M RevenueGrowthPct GM2024Pct GM2025Pct
+Mountain West Phoenix 28 73 42.1 161.7 27.9 25.9
+Mountain West Salt Lake City 12 35 29.6 151.2 27.8 28.9
+Midwest & Plains Columbus 28 66 28.7 117.9 25.5 26.8
+Mountain West Boise 27 34 18.8 45.1 22.4 27.9
+Florida Tampa 32 44 20.9 34.4 21.5 26.9
+Southeast Atlanta 35 45 25.1 27.1 24.6 28.6
+Southeast Nashville 47 51 35.8 24.6 28.6 32.3
+Midwest & Plains Kansas City 16 30 14.1 23.1 14.9 19.2
+Florida Orlando 42 47 26.4 21.2 26.1 28.7
+Midwest & Plains Oklahoma City 36 39 14.3 6.9 20.2 18.3
+Texas Austin 32 36 21.3 6.3 31.7 30.2
+Southeast Raleigh 55 49 23.1 5.4 37.1 33.7
+Florida Sarasota 39 43 23.7 2.8 21.9 22.0
+Midwest & Plains Indianapolis 33 37 16.6 2.2 23.8 23.2
+Southeast Charlotte 53 40 28.0 -0.9 25.0 29.3
+Texas Houston 49 49 25.3 -1.7 25.0 25.3
+Texas Dallas-Fort Worth 73 68 32.9 -10.2 23.4 23.9
+Mountain West Denver 31 28 17.3 -17.9 25.0 29.1
+Texas San Antonio 42 24 13.4 -18.2 22.3 20.9
+Florida Jacksonville 41 30 10.1 -42.8 24.5 24.5
+
+MonthNumber Month AvgNetOrders SeasonalIndex
+1 January 66.4 93
+2 February 75.6 106
+3 March 85.2 120
+4 April 90.4 127
+5 May 81.8 115
+6 June 78.0 110
+7 July 72.4 102
+8 August 66.6 94
+9 September 62.6 88
+10 October 63.2 89
+11 November 58.4 82
+12 December 53.4 75
+
+CommunityName DivisionName CommunityType Closings RevenueM AvgPrice GrossMarginPct
+Stone Village Austin Single-Family 20 13.98 698928 36.6
+Thistle Hollow Houston Single-Family 27 13.02 482319 25.1
+Canyon Creek Raleigh Single-Family 21 12.44 592227 29.1
+Hidden Hollow Orlando Single-Family 20 12.29 614555 30.0
+Heron Park Orlando Single-Family 21 12.10 576233 27.9
+Grand Reserve Phoenix Single-Family 19 12.03 633113 27.7
+River Meadows Phoenix Single-Family 21 11.60 552548 24.1
+Bluff Park Atlanta Single-Family 18 11.41 633785 31.1
+Bluff Bend Jacksonville Single-Family 23 11.22 487912 24.9
+Amber Farms Denver Townhome 24 10.91 454398 30.1
+
+DivisionName NetOrders CommunityMonths NetOrdersPerCommunityMonth
+Orlando 48 23 2.09
+Houston 44 28 1.57
+Tampa 50 32 1.56
+Austin 50 33 1.52
+Raleigh 44 30 1.47
+Dallas-Fort Worth 48 33 1.45
+Phoenix 60 42 1.43
+Charlotte 34 24 1.42
+Atlanta 46 33 1.39
+Kansas City 30 22 1.36
+Sarasota 42 33 1.27
+Columbus 52 43 1.21
+Denver 38 32 1.19
+Jacksonville 35 30 1.17
+Oklahoma City 37 33 1.12
+Nashville 33 31 1.06
+Salt Lake City 32 31 1.03
+Indianapolis 42 43 0.98
+Boise 22 23 0.96
+San Antonio 31 33 0.94
+
+DivisionName BacklogUnits BacklogValueM AvgDaysInBacklog PastScheduledClose ScheduledNext90Days
+Salt Lake City 18 12.7 145 1 11
+Atlanta 16 11.6 87 1 6
+Phoenix 18 10.7 93 0 7
+Orlando 16 10.3 110 1 10
+Austin 16 9.3 98 1 8
+Dallas-Fort Worth 16 9.0 118 1 10
+Columbus 16 8.1 131 1 6
+Indianapolis 16 7.9 147 1 9
+Tampa 14 7.7 118 2 8
+Raleigh 12 7.5 88 0 7
+Charlotte 9 7.2 109 0 3
+Sarasota 13 7.2 82 1 5
+Nashville 9 6.8 140 2 4
+Houston 14 6.7 81 0 7
+Oklahoma City 16 6.3 114 2 8
+Denver 11 5.5 96 0 7
+San Antonio 11 5.1 127 0 7
+Kansas City 12 4.7 81 1 4
+Jacksonville 8 3.5 80 1 3
+Boise 6 2.7 114 1 3
+
+SalesRep DivisionWhenSold CurrentDivision Closings RevenueM AnnualUnitQuota PctOfProRatedQuota RankInDivision
+Madison Kennedy Houston Dallas-Fort Worth 27 13.02 33 89 1
+Javier Liu Denver Denver 24 10.91 34 77 1
+Debra Marshall Atlanta Atlanta 24 10.27 33 79 1
+Walter Long Columbus Columbus 24 7.59 29 90 1
+Omar Patel Jacksonville Jacksonville 23 11.22 36 70 1
+Christina Bell Charlotte Charlotte 22 8.08 40 60 1
+Carlos Hamilton Raleigh Raleigh 21 12.44 18 127 1
+Brandon Clark Orlando Orlando 21 12.10 27 85 1
+Mason Cook Tampa Tampa 21 8.95 24 95 1
+Mohammed Munoz Orlando Orlando 20 12.29 20 109 2
+Linh Robinson San Antonio San Antonio 20 8.97 29 75 1
+Helen Tanaka Austin Austin 19 13.11 31 67 1
+Logan Zhang Atlanta Atlanta 18 11.41 19 103 2
+Christina Perez Austin Austin 17 10.09 29 64 2
+Melissa Guzman Columbus Columbus 17 8.42 36 52 2
+
+SalesChannel Contracts SharePct AvgNetPrice IncentivePct CancelRatePct
+Direct 3381 52.4 499355 4.03 9.8
+Realtor co-broke 3067 47.6 498599 4.20 10.2
+
+Series 2020 2021 2022 2023 2024 2025 2026
+Estate 160 179 215 213 229 231 243
+Villa 150 171 194 183 206 237 238
+Townhome 163 184 215 204 213 219 227
+Signature 168 193 219 204 210 221 222
+Classic 159 182 209 192 200 207 211
+
+ContractYear PresalePct SpecPct AllPct IncentivesM
+2020 1.70 2.24 1.89 6.09
+2021 0.38 0.66 0.47 2.60
+2022 1.49 3.28 2.38 11.95
+2023 5.53 8.62 7.41 33.22
+2024 4.73 7.41 6.29 31.69
+2025 3.91 6.39 5.31 28.17
+2026 3.62 6.03 4.95 24.35
+
+Year Increases Reductions AvgIncreasePct AvgReductionPct
+2020 747 20 1.61 -0.23
+2021 1779 0 2.49 NULL
+2022 1268 334 2.49 -0.59
+2023 282 529 0.63 -0.96
+2024 723 84 1.04 -0.31
+2025 756 78 1.15 -0.32
+2026 637 85 1.20 -0.30
+
+TimingBucket SpecSales IncentivePct GrossMarginPct
+1. Sold before completion 1313 4.30 25.0
+2. 0-30 days after 340 5.06 25.7
+3. 31-90 days after 544 6.35 24.6
+4. 91-180 days after 514 8.04 23.4
+5. 180+ days after 44 9.47 25.9
+
+CommunityType Contracts PctWithPremium AvgPremiumWhenCharged PremiumPctOfBase
+Townhome 894 45.1 19278 2.63
+Active Adult 509 43.0 20014 2.28
+Single-Family 4148 44.8 19592 1.77
+Luxury Estates 252 43.3 33222 1.59
+
+Series AvgOptionsPerHome OptionsPctOfBase
+Villa 28981 7.34
+Classic 29167 7.31
+Estate 63284 6.41
+Signature 39636 6.32
+Townhome 19408 5.87
+
+OptionName OptionCategory TimesSelected RevenueM OptionMarginPct
+Extended Covered Patio Structural 417 6.89 41.2
+Bathroom Vanity Upgrade Cabinetry 266 5.06 45.7
+Additional Bedroom in Lieu of Flex Room Structural 236 5.00 40.4
+Engineered Hardwood - Main Living Areas Flooring 304 4.86 42.2
+Kitchen Cabinet Upgrade - Level 2 Cabinetry 425 4.68 44.3
+Bonus Room over Garage Structural 124 4.59 39.8
+Kitchen Cabinet Upgrade - Level 3 Cabinetry 223 4.40 42.8
+3-Car Garage Extension Structural 166 3.97 39.7
+Luxury Vinyl Plank - Main Living Areas Flooring 479 3.89 44.9
+Quartz Countertops - Kitchen Countertops & Backsplash 465 3.82 44.9
+
+ContractYear Contracts CancelRatePct Financial Market Personal BuilderRelated
+2020 791 12.0 42 17 31 5
+2021 1226 6.4 31 14 28 5
+2022 920 16.6 41 41 52 19
+2023 800 13.6 49 36 21 3
+2024 886 8.9 37 17 23 2
+2025 945 7.9 34 18 22 1
+2026 880 6.4 24 11 19 2
+
+Dimension Value Contracts CancelRatePct
+Buyer type First-Time Buyer 2092 12.7
+Buyer type Move-Up Buyer 2135 10.1
+Buyer type Relocation 754 10.1
+Buyer type Investor 454 6.4
+Buyer type Empty Nester 1013 5.8
+Financing type USDA 87 17.2
+Financing type FHA 1139 14.7
+Financing type VA 622 11.7
+Financing type Jumbo 334 11.1
+Financing type Conventional 3423 9.5
+Financing type Cash 843 3.4
+
+TimeToCancel Cancellations SharePct
+1. 0-14 days 105 16.3
+2. 15-45 days 234 36.3
+3. 46-90 days 146 22.6
+4. 91-180 days 160 24.8
+
+SalesRep DivisionName Contracts Cancels CancelRatePct CompanyPct
+Jack Jackson Charlotte 40 10 25.0 10.0
+Mei Roberts Denver 54 11 20.4 10.0
+Stephen Burns Tampa 71 12 16.9 10.0
+Brian Garcia Nashville 92 15 16.3 10.0
+Abigail Chavez San Antonio 37 6 16.2 10.0
+Cynthia Myers Orlando 56 9 16.1 10.0
+Elizabeth Watson San Antonio 50 8 16.0 10.0
+Miguel Sanchez Houston 50 8 16.0 10.0
+Sharon Campbell Oklahoma City 69 11 15.9 10.0
+Hannah Parker Sarasota 64 10 15.6 10.0
+
+CancellationReason Cancellations DepositsPaid Refunded Retained RefundPct
+Financing Denied 119 1400250 764800 635450 54.6
+Could Not Sell Existing Home 97 1550665 0 1550665 0.0
+Buyer Remorse 82 1110895 0 1110895 0.0
+Interest Rate Increase 80 1397040 0 1397040 0.0
+Purchased Another Home 74 1175075 0 1175075 0.0
+Divorce or Family Change 43 613940 0 613940 0.0
+Appraisal Gap 42 673760 289700 384060 43.0
+Job Relocation 40 702870 141700 561170 20.2
+Construction Delays 37 684640 271200 413440 39.6
+Other / Not Disclosed 31 374400 0 374400 0.0
+
+DivisionName Closings AvgNetPrice NetPricePerSqFt CostPerSqFt IncentivePct GrossMarginPct
+Atlanta 44 543203 222.75 147.00 5.40 34.0
+Nashville 36 719169 235.43 156.60 5.88 33.5
+Denver 46 569925 284.13 194.60 5.05 31.5
+Charlotte 32 577510 233.01 159.89 4.80 31.4
+Raleigh 45 557537 227.36 156.58 5.37 31.1
+Boise 26 463479 246.83 170.04 4.84 31.1
+Austin 50 604716 251.88 174.23 5.26 30.8
+Orlando 42 595006 219.29 155.82 5.01 28.9
+Salt Lake City 27 796770 276.05 196.66 5.27 28.8
+Tampa 44 479528 224.70 160.92 4.63 28.4
+Dallas-Fort Worth 45 484629 233.12 168.74 5.52 27.6
+Phoenix 64 553267 226.27 167.15 5.02 26.1
+Columbus 56 462950 194.28 144.77 4.12 25.5
+Houston 46 461378 193.29 145.62 5.15 24.7
+Indianapolis 46 443852 190.41 144.21 4.59 24.3
+Sarasota 41 580644 237.75 179.88 5.25 24.3
+Jacksonville 42 423482 201.11 153.43 4.74 23.7
+San Antonio 39 556032 196.94 151.21 4.32 23.2
+Kansas City 25 388734 176.28 143.47 5.92 18.6
+Oklahoma City 33 386896 157.51 129.83 6.23 17.6
+
+Group Series ModelName SquareFeet Closings AvgNetPrice GrossMarginPct
+Top 5 Townhome The Easton Row 1860 70 411675 35.2
+Top 5 Townhome The Cove Row 1640 96 377556 34.3
+Top 5 Townhome The Fenwick Row 1980 83 430694 34.3
+Top 5 Townhome The Birch Row 1560 57 338357 32.9
+Top 5 Signature The Sterling 3950 45 862547 32.7
+Bottom 5 Classic The Carlisle 1950 41 426091 19.8
+Bottom 5 Classic The Dalton 2100 130 418960 19.8
+Bottom 5 Villa The Sage 1600 74 368928 19.8
+Bottom 5 Classic The Bradford 1820 179 362063 16.7
+Bottom 5 Classic The Aspen 1650 137 352860 15.8
+
+CloseYear CostPerSqFt CostYoYPct PricePerSqFt PriceYoYPct
+2020 125.60 NULL 155.90 NULL
+2021 139.96 11.4 173.67 11.4
+2022 151.52 8.3 202.65 16.7
+2023 153.25 1.1 204.65 1.0
+2024 152.10 -0.8 203.74 -0.4
+2025 156.76 3.1 214.47 5.3
+2026 159.71 1.9 221.20 3.1
+
+CostCategory FinalLines BudgetM ActualM VarianceM VariancePct PctLinesOverBudget
+Land & Lot 5985 540.8 540.8 0.00 0.00 0.0
+Permits & Fees 5985 84.5 85.3 0.79 0.94 62.4
+Site Work & Foundation 5955 235.3 236.8 1.50 0.64 55.8
+Framing & Structure 5892 305.5 308.4 2.90 0.95 56.1
+Exterior & Roofing 5858 245.6 248.0 2.36 0.96 57.3
+Mechanical, Electrical & Plumbing 5831 302.0 306.9 4.91 1.63 67.8
+Interior Finishes 5700 350.7 354.4 3.77 1.07 57.4
+Options & Upgrades 5640 112.1 113.9 1.85 1.65 61.6
+
+VarianceReason VariancePOs AmountM AvgAmount
+Scope Change 7900 15.65 1981
+Material Price Increase 2383 5.39 2262
+Rework 1041 4.44 4260
+Design Change 422 0.92 2178
+Weather Damage 117 0.46 3974
+
+IssueYear VariancePOs OriginalPOs VarianceDollarsPctOfOriginal
+2019 81 573 0.79
+2020 1518 4924 1.63
+2021 2881 6883 2.36
+2022 2002 5011 2.01
+2023 1050 4233 1.16
+2024 1454 4813 1.44
+2025 1599 5376 1.46
+2026 1278 4057 1.49
+
+SaleType Closings AvgNetPrice IncentivePct GrossMarginPct
+Model 60 731529 7.54 34.0
+Presale 1001 552307 4.45 27.1
+Spec 1387 506245 6.70 26.0
+
+OptionCategory RevenueM OptionMarginPct HomeMarginPct
+Lighting & Electrical 8.99 52.2 24.8
+Smart Home & Technology 8.56 47.3 24.8
+Plumbing Fixtures 11.08 45.5 24.8
+Cabinetry 34.25 45.3 24.8
+Countertops & Backsplash 19.28 44.9 24.8
+Flooring 29.04 43.9 24.8
+Outdoor Living 12.68 43.4 24.8
+Exterior & Landscape 28.82 42.5 24.8
+Structural 39.56 40.7 24.8
+Appliances 15.93 30.4 24.8
+
+StartYear HomesCompleted AvgBuildDays MedianBuildDays P90BuildDays
+2019 85 188.3 189.0 213.4
+2020 815 177.9 176.0 210.0
+2021 1147 187.1 184.0 222.0
+2022 846 188.1 183.5 226.0
+2023 701 177.5 171.0 214.0
+2024 805 174.5 170.0 208.0
+2025 892 170.1 165.0 204.0
+2026 386 164.5 159.5 192.0
+
+SequenceNumber MilestoneName Completed AvgCumulativeDelayDays PctLate NewDelaysLogged
+10 Permit Issued 5985 1.4 13.7 820
+20 Foundation Complete 5955 3.4 33.5 1387
+30 Framing Complete 5892 5.3 49.0 1426
+40 Dried-In (Roof & Windows) 5858 7.5 60.8 1455
+50 MEP Rough-In Passed 5831 9.6 69.6 1552
+60 Drywall Complete 5783 11.6 75.6 1359
+70 Final Inspection Passed 5700 13.7 81.0 1556
+80 Construction Complete (CO Issued) 5677 15.8 84.4 1450
+
+DelayReason Occurrences SharePct
+Vendor Performance 2841 25.8
+Material Shortage 1943 17.7
+Weather 1916 17.4
+Labor Shortage 1574 14.3
+Inspection Failure 1483 13.5
+Permit Delay 820 7.5
+Design Change 428 3.9
+
+DivisionName Completions LateOver14Days PctLate AvgDelayDays
+Dallas-Fort Worth 109 39 35.8 10.9
+Orlando 93 29 31.2 10.0
+Boise 59 18 30.5 11.3
+Nashville 84 25 29.8 9.5
+Oklahoma City 74 22 29.7 9.0
+Jacksonville 71 21 29.6 9.6
+Salt Lake City 64 17 26.6 8.2
+Indianapolis 80 21 26.3 9.6
+Tampa 88 23 26.1 9.4
+Columbus 123 32 26.0 9.7
+Houston 93 24 25.8 7.8
+Kansas City 57 14 24.6 8.7
+Denver 78 19 24.4 9.4
+Charlotte 69 16 23.2 8.3
+Sarasota 79 18 22.8 7.9
+San Antonio 58 13 22.4 7.8
+Atlanta 91 20 22.0 9.4
+Austin 92 20 21.7 7.4
+Raleigh 95 19 20.0 6.7
+Phoenix 130 24 18.5 7.3
+
+Quartile Homes AvgBuildDays GrossMarginPct
+1 1396 160.9 24.0
+2 1389 172.7 25.0
+3 1379 182.9 25.2
+4 1372 199.3 25.1
+
+ContractYear Presale Spec Model
+2020 236 69 NULL
+2021 245 55 28
+2022 246 58 28
+2023 237 48 28
+2024 231 51 28
+2025 227 45 28
+2026 216 40 28
+
+VendorName Trade DivisionName PurchaseOrders SpendM OnTimePct VariancePct TradeAvgVariancePct Flag
+Prairie Home Technologies Co. - National Options & Upgrades National 1117 20.58 16.0 0.48 1.73
+Western Paint & Finish LLC Interior Finishes Nashville 287 17.31 21.0 0.79 1.65
+Western Design Installations LLC Options & Upgrades National 1160 16.96 20.2 2.83 1.73
+Sterling Flooring Inc. Interior Finishes Raleigh 409 16.94 18.1 1.04 1.65
+Evergreen Design Installations Group Options & Upgrades National 1302 16.71 10.0 5.14 1.73 Review
+TrueLevel Drywall Inc. Interior Finishes Austin 297 15.91 18.3 0.80 1.65
+Vanguard Drywall Contractors Interior Finishes Sarasota 331 14.18 21.6 2.71 1.65
+Summit Flooring Inc. Interior Finishes Phoenix 239 13.29 14.8 0.80 1.65
+Apex Foundations Contractors Site Work & Foundation Dallas-Fort Worth 363 13.22 60.2 0.41 1.35
+Frontier HVAC & Plumbing Co. Mechanical, Electrical & Plumbing Sarasota 392 13.19 35.2 3.83 1.78 Review
+
+Trade CompletedPOs OnTimePct AvgDaysLate P90DaysLate
+Site Work & Foundation 5955 66.5 3.4 13
+Framing & Structure 5892 51.0 5.3 16
+Exterior & Roofing 5858 39.2 7.5 21
+Mechanical, Electrical & Plumbing 5831 30.4 9.6 24
+Interior Finishes 5700 19.0 13.7 32
+Options & Upgrades 5640 15.6 15.9 35
+
+DivisionName Trade VendorsUsed Top3SharePct TopVendorSharePct
+Orlando Site Work & Foundation 2 100.0 92.1
+Boise Site Work & Foundation 2 100.0 88.1
+Jacksonville Interior Finishes 2 100.0 86.7
+Kansas City Framing & Structure 2 100.0 77.0
+Houston Interior Finishes 2 100.0 76.9
+Nashville Interior Finishes 2 100.0 75.6
+Oklahoma City Mechanical, Electrical & Plumbing 2 100.0 74.8
+Columbus Site Work & Foundation 2 100.0 73.8
+Indianapolis Interior Finishes 2 100.0 72.4
+Sarasota Mechanical, Electrical & Plumbing 2 100.0 71.4
+
+InsuranceStatus Vendors OpenPOs OpenPOAmountM
+Expired 21 72 3.64
+Expires by 2027-02-28 47 187 9.53
+
+VendorNumber VendorName Trade DivisionName InsuranceExpirationDate OpenPOs OpenPOAmount
+V0050 Meridian Structural Framing Co. Framing & Structure San Antonio 2026-10-07 1 36043
+V0023 Superior HVAC & Plumbing Contractors Mechanical, Electrical & Plumbing Dallas-Fort Worth 2026-10-09 9 515619
+V0149 Allied Outdoor Living Contractors Options & Upgrades Orlando 2026-10-10 5 172735
+V0200 Summit Roofing & Siding LLC - Phoenix Exterior & Roofing Phoenix 2026-10-10 4 209326
+V0169 Ironwood Carpentry LLC Framing & Structure Sarasota 2026-10-14 4 254700
+V0294 Reliable Design Installations Group Options & Upgrades Oklahoma City 2026-10-14 7 195271
+V0051 Redstone Masonry & Stone Inc. Exterior & Roofing San Antonio 2026-10-18 2 67171
+V0117 NorthPoint Interiors LLC Interior Finishes Nashville 2026-10-22 3 260328
+V0146 TrueLevel Drywall Co. Interior Finishes Orlando 2026-10-25 3 254206
+V0038 TrueLevel Electric Inc. Mechanical, Electrical & Plumbing Austin 2026-10-30 4 233880
+V0102 Vanguard Custom Interiors Inc. Options & Upgrades Raleigh 2026-11-01 6 115000
+V0036 NorthPoint Roofing & Siding Group Exterior & Roofing Austin 2026-11-02 2 67516
+V0058 Sterling Custom Interiors Inc. Options & Upgrades San Antonio 2026-11-03 2 85662
+V0206 Benchmark Flooring Services Interior Finishes Phoenix 2026-11-03 5 382675
+V0020 Redstone Masonry & Stone Services Exterior & Roofing Dallas-Fort Worth 2026-11-06 2 72154
+V0057 TrueLevel Interiors LLC Interior Finishes San Antonio 2026-11-11 2 111155
+V0276 Cornerstone HVAC & Plumbing LLC Mechanical, Electrical & Plumbing Kansas City 2026-11-11 3 172788
+V0114 Crestview Electric Contractors Mechanical, Electrical & Plumbing Nashville 2026-11-22 2 164037
+V0126 Evergreen Masonry & Stone Co. Exterior & Roofing Tampa 2026-11-23 2 82919
+V0008 Precision Plumbing Contractors Mechanical, Electrical & Plumbing Houston 2026-11-25 3 127893
+V0268 Keystone Site Works Services Site Work & Foundation Kansas City 2026-11-26 1 54643
+V0025 BlueLine Paint & Finish Contractors Interior Finishes Dallas-Fort Worth 2026-12-01 14 967293
+V0295 Western Custom Interiors Co. Options & Upgrades Oklahoma City 2026-12-06 3 38141
+V0019 Superior Carpentry Group Framing & Structure Dallas-Fort Worth 2026-12-07 5 270408
+V0085 Pinnacle Drywall Contractors Interior Finishes Charlotte 2026-12-08 4 387898
+V0261 Granite Mechanical Inc. - Columbus Mechanical, Electrical & Plumbing Columbus 2026-12-08 1 46147
+V0045 Benchmark Excavation & Concrete Co. Site Work & Foundation San Antonio 2026-12-09 1 27477
+V0225 Allied Framers Services Framing & Structure Boise 2026-12-12 3 143253
+V0029 Reliable Design Installations Contractors Options & Upgrades Dallas-Fort Worth 2026-12-17 3 73115
+V0078 Cornerstone Carpentry Co. Framing & Structure Charlotte 2026-12-18 1 116768
+V0107 Benchmark Foundations Co. Site Work & Foundation Nashville 2026-12-19 1 54838
+V0119 Redstone Outdoor Living Co. Options & Upgrades Nashville 2026-12-20 3 144373
+V0280 Pioneer Design Installations Services Options & Upgrades Kansas City 2026-12-21 5 99721
+V0222 Superior Outdoor Living LLC Options & Upgrades Salt Lake City 2026-12-23 7 112515
+V0065 Western Framing Group Framing & Structure Atlanta 2026-12-25 5 356363
+V0293 Apex Drywall Services Interior Finishes Oklahoma City 2026-12-29 2 98936
+V0097 Apex Plumbing Co. Mechanical, Electrical & Plumbing Raleigh 2026-12-30 2 114863
+V0205 Summit Flooring Inc. Interior Finishes Phoenix 2026-12-30 2 118922
+V0212 Granite Structural Framing Inc. Framing & Structure Salt Lake City 2027-01-01 2 120937
+V0135 Reliable Concrete Inc. Site Work & Foundation Orlando 2027-01-02 3 119959
+V0289 Pinnacle Plumbing Services Mechanical, Electrical & Plumbing Oklahoma City 2027-01-03 2 85146
+V0086 NorthPoint Paint & Finish Group Interior Finishes Charlotte 2027-01-04 5 488147
+V0171 Granite Roofing & Siding Contractors Exterior & Roofing Sarasota 2027-01-04 4 151893
+V0100 Sterling Flooring Inc. Interior Finishes Raleigh 2027-01-06 10 801377
+V0012 Summit Drywall LLC Interior Finishes Houston 2027-01-08 17 1024730
+V0021 Vanguard Roofing & Siding Group Exterior & Roofing Dallas-Fort Worth 2027-01-10 1 52996
+V0088 Bluestem Home Technologies Inc. Options & Upgrades Charlotte 2027-01-12 3 34793
+V0087 Lone Pine Home Technologies Inc. Options & Upgrades Charlotte 2027-01-26 2 64349
+V0118 Western Paint & Finish LLC Interior Finishes Nashville 2027-01-29 6 473312
+V0158 Precision Masonry & Stone Services - Jacksonville Exterior & Roofing Jacksonville 2027-01-29 2 62057
+V0090 Bluestem Concrete Contractors Site Work & Foundation Raleigh 2027-02-03 1 67063
+V0223 Sterling Excavation & Concrete Group Site Work & Foundation Boise 2027-02-03 3 108428
+V0227 Bluestem Roofing & Siding Contractors Exterior & Roofing Boise 2027-02-04 4 145818
+V0258 Ironwood Roofing Co. Exterior & Roofing Columbus 2027-02-04 1 90313
+V0015 Benchmark Design Installations Co. Options & Upgrades Houston 2027-02-06 2 30648
+V0125 Reliable Exteriors Group Exterior & Roofing Tampa 2027-02-06 7 277747
+V0252 Benchmark Custom Interiors Services Options & Upgrades Indianapolis 2027-02-08 7 199541
+V0140 Meridian Roofing & Siding Group Exterior & Roofing Orlando 2027-02-10 3 157721
+V0028 Cornerstone Custom Interiors Inc. Options & Upgrades Dallas-Fort Worth 2027-02-13 5 74489
+V0040 TrueLevel Drywall Inc. Interior Finishes Austin 2027-02-15 7 462869
+V0128 Sterling Electric LLC Mechanical, Electrical & Plumbing Tampa 2027-02-15 7 352977
+V0233 Redstone Interiors Co. Interior Finishes Boise 2027-02-15 7 368538
+V0166 Allied Site Works LLC Site Work & Foundation Sarasota 2027-02-17 1 45055
+V0278 Allied Flooring Inc. Interior Finishes Kansas City 2027-02-24 4 253753
+V0281 Liberty Design Installations Contractors Options & Upgrades Kansas City 2027-02-24 3 31114
+V0270 BlueLine Site Works Group Site Work & Foundation Kansas City 2027-02-25 1 34196
+V0099 Liberty Plumbing LLC Mechanical, Electrical & Plumbing Raleigh 2027-02-27 1 93045
+V0176 Granite Custom Interiors LLC Options & Upgrades Sarasota 2027-02-28 4 86004
+
+QuarterEnd AvailableLots SpecsUnderConstruction CompletedSpecs UnderContract
+2024-03-31 64 184 63 220
+2024-06-30 59 165 54 267
+2024-09-30 59 169 41 287
+2024-12-31 64 199 49 277
+2025-03-31 87 195 52 284
+2025-06-30 57 198 53 334
+2025-09-30 55 170 60 328
+2025-12-31 56 203 68 278
+2026-03-31 79 196 69 308
+2026-06-30 55 140 62 344
+2026-09-30 48 116 61 312
+2026-11-30 42 125 50 267
+
+DivisionName AgedSpecs AvgDaysSinceCompletion ListValueM
+Charlotte 2 98 0.73
+Columbus 1 117 0.28
+Dallas-Fort Worth 1 93 0.43
+Denver 1 111 0.50
+Houston 1 203 0.33
+Indianapolis 1 140 0.30
+Nashville 1 103 0.70
+Raleigh 1 117 0.81
+Salt Lake City 1 102 0.63
+San Antonio 1 120 0.32
+Tampa 1 102 0.49
+Atlanta 1 94 0.44
+Austin 1 138 0.40
+
+DivisionName UnsoldStartedHomes AvgMonthlyNetOrders MonthsOfSupply
+Boise 11 1.7 6.6
+Dallas-Fort Worth 14 2.7 5.3
+Houston 16 3.3 4.8
+Raleigh 12 2.7 4.5
+Tampa 15 3.7 4.1
+Salt Lake City 8 2.0 4.0
+Denver 12 3.0 4.0
+Jacksonville 8 2.3 3.4
+Charlotte 8 2.7 3.0
+Columbus 7 2.3 3.0
+Austin 12 4.7 2.6
+Nashville 5 2.0 2.5
+Orlando 11 4.3 2.5
+Kansas City 6 2.7 2.3
+Sarasota 7 3.0 2.3
+Atlanta 10 4.7 2.1
+Oklahoma City 5 2.7 1.9
+San Antonio 2 1.7 1.2
+Indianapolis 3 2.7 1.1
+Phoenix 3 4.7 0.6
+
+StartYear Starts SpecStarts SpecSharePct
+2019 26 26 100.0
+2020 807 378 46.8
+2021 1126 292 25.9
+2022 827 277 33.5
+2023 683 385 56.4
+2024 784 434 55.4
+2025 877 445 50.7
+2026 694 298 42.9
+
+ContractYear FirstTimePct MoveUpPct EmptyNesterPct RelocationPct InvestorPct
+2020 35.1 36.4 10.1 11.9 6.4
+2021 34.3 36.7 10.5 11.3 7.3
+2022 32.9 37.6 10.4 11.1 7.9
+2023 33.5 31.0 15.0 12.4 8.1
+2024 31.2 33.7 17.3 11.7 6.1
+2025 32.1 28.8 21.1 11.9 6.2
+2026 27.7 26.4 26.8 11.9 7.2
+
+LeadSource Contracts SharePct AvgNetPrice CancelRatePct
+Website 1905 29.5 499074 10.6
+Realtor 1510 23.4 503704 9.9
+Zillow 841 13.0 496547 9.2
+Referral 826 12.8 490837 8.2
+Walk-In 742 11.5 496424 10.8
+Social Media 439 6.8 502598 10.5
+Event 185 2.9 509077 12.4
+
+AgeBand Contracts AvgNetPrice AvgSqFt OptionsPctOfBase
+35-49 2101 521932 2592 6.67
+50-64 1138 504888 2480 6.59
+65+ 588 462582 2216 6.98
+Under 35 1607 474118 2398 6.76
+Unknown 369 499601 2479 6.43
+
+BuyerType Customers Closings RevenueM
+Investor 56 254 123.90
+
+PaymentTypeName PaymentStatus Payments AmountM DueByFeb2027
+Option Deposit Overdue 8 0.16 8
+Closing Funds Scheduled 267 144.23 146
+Option Deposit Scheduled 6 0.07 6
+Deposit Refund Scheduled 1 0.01 1
+Change Order Payment Scheduled 2 0.01 2
+
+PaymentTypeName Payments OnOrBeforeDuePct AvgDaysLate MaxDaysLate
+Earnest Money Deposit 6448 32.8 1.0 7
+Closing Funds 5536 100.0 0.0 0
+Option Deposit 3290 41.1 1.4 6
+Change Order Payment 1414 100.0 0.0 0
+
+PaymentMethod EarnestMoneyPayments Returned ReturnedPct
+Check 2939 60 2.04
+Cashier's Check 60 0 0.00
+ACH 1590 0 0.00
+Wire 1919 0 0.00
+
+--- Done.
+
+Completion time: 2026-12-02T16:13:53.1057499-06:00

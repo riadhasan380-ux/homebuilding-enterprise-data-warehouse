@@ -1,0 +1,58 @@
+table 'Cost Category'
+	lineageTag: 985ba8fc-3037-578c-9d76-683b2b289020
+
+	column CostCategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3065b746-b546-56dc-bbfc-7270c53ee2d4
+		summarizeBy: none
+		sourceColumn: CostCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCode
+		dataType: string
+		lineageTag: 0dcd0000-d610-5af7-a369-ee86c05e6f2d
+		summarizeBy: none
+		sourceColumn: CostCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCategory
+		dataType: string
+		lineageTag: 5635b857-1e8e-5910-b942-07fe146b0804
+		summarizeBy: none
+		sourceColumn: CostCategory
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsVendorPerformed
+		dataType: boolean
+		lineageTag: 716f969c-e68b-565e-aae3-029ad99371e0
+		summarizeBy: none
+		sourceColumn: IsVendorPerformed
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: c9727533-fe24-57fe-bbb9-08127c217776
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cost Category' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_CostCategory"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,189 @@
+table Community
+	lineageTag: babb1de8-df4d-56d1-ba91-76226e5735cb
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06e72b1d-8400-5aaa-b18d-40c0b68df3a7
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a970b7d4-f084-5a44-8d90-459f32cc7fc5
+		summarizeBy: none
+		sourceColumn: CommunityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityCode
+		dataType: string
+		lineageTag: 852b06fd-0d63-59c8-9c01-24f8c5932aaa
+		summarizeBy: none
+		sourceColumn: CommunityCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityName
+		dataType: string
+		lineageTag: a9c91e54-98f5-5987-b162-4c2d520e9061
+		summarizeBy: none
+		sourceColumn: CommunityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionName
+		dataType: string
+		lineageTag: 622073b0-7a1e-5440-8e01-eb386620e626
+		summarizeBy: none
+		sourceColumn: DivisionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: 51cd16c0-805b-5799-945c-e8d71b3e973a
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 86d5879d-c048-5d78-978f-da437f7c8a80
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: 47013875-a462-5383-8793-f2e2ffdcff71
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: bf2f15b3-fb45-5ea9-a8d7-8d5614ff7514
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityType
+		dataType: string
+		lineageTag: 0330eafc-4b58-50ca-8259-7c25e071067e
+		summarizeBy: none
+		sourceColumn: CommunityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f4ba623b-6535-56a9-b770-950d68f72e53
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CloseOutDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4b5a2ef9-74df-53b1-9e0e-16a2f8462112
+		summarizeBy: none
+		sourceColumn: CloseOutDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TotalLots
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a90665c-6e03-5c95-adcc-a9bbcb74d351
+		summarizeBy: none
+		sourceColumn: TotalLots
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOAMonthlyFee
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 454e9678-589a-52ca-831a-b7a655b1d53b
+		summarizeBy: sum
+		sourceColumn: HOAMonthlyFee
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityStatus
+		dataType: string
+		lineageTag: 91bcd005-5437-5967-83e8-ba4a42b62f11
+		summarizeBy: none
+		sourceColumn: CommunityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveFrom
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 70f84aa4-fc81-5003-86ac-39c80a34ea8b
+		summarizeBy: none
+		sourceColumn: EffectiveFrom
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveTo
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 70884b91-660c-5943-a66a-0907dad6f270
+		summarizeBy: none
+		sourceColumn: EffectiveTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		lineageTag: 43e4894c-24f9-5f07-aefd-0766e1ff54fb
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Geography
+		lineageTag: 54c1adff-11b1-5636-91a3-0bb0b67ec11a
+
+		level RegionName
+			lineageTag: edceafc2-db68-5359-8c51-fa4c5acb39f6
+			column: RegionName
+
+		level DivisionName
+			lineageTag: 09286270-1588-5d23-844d-518e8d01505e
+			column: DivisionName
+
+		level CommunityName
+			lineageTag: f08befd9-9620-5629-8c84-99d7cea278f2
+			column: CommunityName
+
+	partition Community = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_Community"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

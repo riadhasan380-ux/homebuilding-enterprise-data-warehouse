@@ -1,0 +1,58 @@
+table 'Inventory Status'
+	lineageTag: 6c0dde05-1807-5da4-8f90-50c7070e7f7a
+
+	column InventoryStatusKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48957250-df99-5127-886b-a86fb6fe0286
+		summarizeBy: none
+		sourceColumn: InventoryStatusKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryStatus
+		dataType: string
+		lineageTag: 4e18ffaf-0f39-5549-ace3-f9bfdae870be
+		summarizeBy: none
+		sourceColumn: InventoryStatus
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusGroup
+		dataType: string
+		lineageTag: d464a261-1580-5d1e-a46c-483cc948edab
+		summarizeBy: none
+		sourceColumn: StatusGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsUnsold
+		dataType: boolean
+		lineageTag: c549dcc7-a755-582c-9ade-2dd605ff809c
+		summarizeBy: none
+		sourceColumn: IsUnsold
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 87861317-81e9-5512-a1c8-ae41d8505c2c
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inventory Status' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_InventoryStatus"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

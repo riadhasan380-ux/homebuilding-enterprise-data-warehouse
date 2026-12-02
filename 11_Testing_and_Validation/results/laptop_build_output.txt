@@ -1,0 +1,201 @@
+-- 00_Build_All.sql, run in SSMS 22 against SQL Server 2025 Enterprise Evaluation (17.0.1000.7) on a Windows laptop, 2026-12-02. Copied from the results pane (text mode); repeated spaces, dashed column underlines and repeated 'Null value is eliminated' warnings removed.
+
+--- 1. Database and schemas
+Project database found (ownership marker verified). Dropping for a clean rebuild...
+Nonqualified transactions are being rolled back. Estimated rollback completion: 0%.
+Nonqualified transactions are being rolled back. Estimated rollback completion: 100%.
+Database Homebuilding_Analytics created and configured.
+name compatibility_level recovery_model_desc is_read_committed_snapshot_on collation_name
+Homebuilding_Analytics 170 SIMPLE 1 SQL_Latin1_General_CP1_CI_AS
+
+SchemaName Description
+audit Audit: database-level DDL change history.
+dq Data quality: rejected records, duplicate log, injected staging issue manifest, rule catalog.
+dw Enterprise Data Warehouse: star schema dimensions (SCD1/SCD2) and fact tables.
+etl ETL control framework: batch/step logs, watermarks, source configuration, pipeline procedures.
+gen Reproducible synthetic data generator: seeded hash-based random functions, market parameters, work tables.
+ods Operational Data Store: cleansed, standardized, de-duplicated, typed, current-state integrated data.
+perf Performance benchmark results (index, columnstore and query-tuning experiments).
+rpt Reporting layer: business-friendly views for Power BI and analysts.
+src Simulated source OLTP systems (3NF, fully constrained): CRM, sales, design studio, construction ERP, purchasing.
+stg Staging / landing zone: raw NVARCHAR extracts of source deltas, truncated and reloaded every batch.
+test Automated test framework, test procedures and recorded test results.
+
+--- 2. Source system (OLTP) tables
+Source OLTP tables created: 25
+Item Total
+Indexes on src 108
+Triggers on src 25
+Foreign keys on src 33
+Check constraints on src 70
+
+--- 3. Fictional data generation
+Item Rows
+Numbers 100000
+MarketMonth 120
+DivisionProfile 20
+Communities planned 120
+FirstName 180
+LastName 190
+
+Rand_1_1 Rand_1_2 Normal_1_1
+0.4688506743 0.5005074255 -0.197988
+
+Generating source data with seed 20261201 ...
+Source data generation complete.
+Elapsed seconds: 346
+StepName TargetTable RowsAffected DurationMs
+Gen01_ReferenceData src reference tables 180 594
+Gen02_Communities src.Community + src.CommunityHomeModel 786 7226
+Gen03_Employees src.Employee + src.SalesRepresentative 787 15054
+Gen04_Vendors src.Vendor 298 807
+Gen05_PriceHistory src.HomePriceHistory 11449 4323
+Gen06_HomesAndContracts gen.wrk_Home + gen.wrk_Contract 12517 48828
+Gen07_Construction gen.wrk_Milestone + gen.wrk_HomeVendor 84392 25779
+Gen08_PublishSales src.Home + Customer + SalesTransaction + SalesCancellation 67270 15917
+Gen09_DesignSelections src.DesignSelection 34795 131767
+Gen10_CostsAndPOs src.ConstructionCost + src.PurchaseOrder 95573 66753
+Gen11_Payments src.CustomerPayment 17267 6707
+Gen12_Inventory src.HomeInventory 21209 8311
+Gen13_Finalize status, list prices, timestamps NULL 4776
+
+SourceTable RowCnt
+ConstructionMilestone 47880
+ConstructionCost 47840
+PurchaseOrder 47733
+DesignSelection 34795
+HomeInventory 21209
+CustomerPayment 17267
+HomePriceHistory 7987
+SalesTransaction 6447
+Customer 6228
+Home 6070
+CommunityHomeModel 666
+SalesCancellation 645
+Employee 629
+Vendor 298
+SalesRepresentative 158
+Community 120
+DesignOption 78
+HomeModel 36
+Division 20
+DesignOptionCategory 10
+CancellationReason 10
+CostCategory 8
+MilestoneType 8
+PaymentType 5
+Region 5
+
+TotalSourceRows
+246152
+
+CheckID CheckName Violations Result
+1 Contract signed before the community opened (non-model) 0 PASS
+2 Any business date after the snapshot date 0 PASS
+3 Cancellation not between contract date and scheduled closing 0 PASS
+4 Cancelled contract without a cancellation record 0 PASS
+5 Closed before construction was completed 0 PASS
+6 Resale signed before the previous contract was cancelled 0 PASS
+7 Contract base price differs from the price effective on the contract date 0 PASS
+8 Consecutive price-history rows with the same price 0 PASS
+9 Sales rep not employed on the contract date 0 PASS
+10 Closed sale where completed inflows <> net sales price 0 PASS
+11 Refund larger than deposits paid 0 PASS
+12 Contract options amount <> sum of its design selections 0 PASS
+13 Buyer selection dated before its contract or after its cancellation 0 PASS
+14 Milestone actual dates out of sequence 0 PASS
+15 Completion date on home <> final milestone actual date 0 PASS
+16 Final cost posted before the related milestone was reached 0 PASS
+17 Variance PO on a category that is not final 0 PASS
+18 Inventory status periods overlap or leave gaps 0 PASS
+19 Current inventory status disagrees with the contract status 0 PASS
+20 Closed non-investor buyer whose address is not the home address 0 PASS
+21 ModifiedDate earlier than CreatedDate (transaction tables) 0 PASS
+22 CreatedDate after the snapshot date 0 PASS
+
+ContractYear GrossOrders Cancellations CancelRatePct AvgGrossPrice IncentivePct OptionsPctOfBase
+2020 791 95 12.0 406973 1.89 7.68
+2021 1226 78 6.4 454302 0.47 7.55
+2022 920 153 16.6 546115 2.38 6.77
+2023 800 109 13.6 560522 7.41 5.98
+2024 886 79 8.9 568812 6.29 6.09
+2025 945 75 7.9 561278 5.31 6.36
+2026 879 56 6.4 558400 4.96 6.14
+
+CloseYear Closings RevenueMM GrossMarginPct AvgBuildDays
+2020 274 104.5 19.4 175.2
+2021 1012 418.5 19.4 179.1
+2022 1105 554.7 25.2 189.7
+2023 697 362.3 25.1 184.0
+2024 751 391.5 25.3 176.3
+2025 868 467.4 26.9 173.5
+2026 828 439.5 27.8 169.2
+
+InventoryStatus HomesNow AvgDaysInStatus
+Closed 5535 1175.5
+Under Contract 267 109.7
+Spec - Under Construction 125 73.3
+Spec - Completed 51 39.8
+Model Home 50 862.7
+Available Lot 42 28.4
+
+--- 4. ETL framework, staging and ODS
+Raw CleanText ProperCase Phone StateCode ParsedDate ParsedMoney ParsedBit
+ hello world hello world Smith (512) 555-0147 TX 2024-03-15 412500.00 1
+
+StagingTables
+25
+
+OdsTables OdsForeignKeys
+25 32
+
+--- 5. Data warehouse
+DimensionTable
+DimCancellationReason
+DimCommunity
+DimCostCategory
+DimCustomer
+DimDate
+DimDesignOption
+DimDivision
+DimEmployee
+DimHome
+DimHomeModel
+DimInventoryStatus
+DimMilestoneType
+DimPaymentType
+DimSaleProfile
+DimVendor
+
+DateRows FirstDate LastDate Holidays
+4019 2018-01-01 2028-12-31 118
+
+FactTable ForeignKeys
+FactConstructionCost 7
+FactConstructionMilestone 8
+FactDesignSelection 7
+FactInventorySnapshot 6
+FactPayment 6
+FactPriceChange 4
+FactPurchaseOrder 8
+FactSales 12
+
+SchemaName Views
+rpt 27
+
+--- 6. Test and performance procedures
+--- 7. First full load
+BatchID LoadType Status ChangesSinceBatchID DurationSeconds
+1 Full Succeeded 0 543.330000
+
+Layer Steps RowsRead RowsInserted RowsUpdated RowsDeleted RowsRejected RowsDuplicate Seconds
+Extract 25 246152 246152 NULL NULL NULL NULL 20.401000
+Data Quality 1 NULL 5515 NULL NULL NULL NULL 9.091000
+ODS 25 247512 246152 0 NULL 66 1294 394.886000
+DW Dimension 7 13103 13510 0 NULL NULL NULL 7.453000
+DW Fact 8 209949 267129 0 0 NULL NULL 100.454000
+Control 1 NULL NULL 25 NULL NULL NULL 0.054000
+
+--- Build complete.
+
+Completion time: 2026-12-02T16:05:49.9456612-06:00

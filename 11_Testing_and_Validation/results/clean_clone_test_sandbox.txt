@@ -1,0 +1,24 @@
+Clean-clone reproduction test (sandbox, SQL Server 2025 Developer on Linux), 2026-12-02
+
+Purpose: check that someone with only the repository can rebuild the project by
+following 13_Documentation/Setup_Guide.md, and that git tracks every file the build needs.
+
+Steps
+1. Committed the repository folder to a new local git repository (197 files tracked;
+   git status clean, so .gitignore excluded nothing the build needs).
+2. Cloned it into a folder whose path contains spaces:
+     /tmp/clone test/Homebuilding Analytics DW
+   The clone was byte-identical to the source (diff -rq).
+3. Edited only the ProjectRoot line in 00_Build_All.sql and 00_Run_Tests_And_Demos.sql,
+   as the setup guide says (on Linux the include paths also need forward slashes).
+4. Ran both scripts with sqlcmd -C -I -b.
+
+Results
+- 00_Build_All.sql: exit code 0, 90 s. Data generation 38 s, 246,152 source rows,
+  source validation 22/22, first full load Succeeded in 48.0 s.
+- 00_Run_Tests_And_Demos.sql: exit code 0, 20 s.
+- 138 of 138 checks passed (22 source validation + 103 data + 13 pipeline), 0 failed.
+
+Also checked: an unquoted ":r $(ProjectRoot)\..." include works when ProjectRoot
+contains spaces; a quoted form (:r "$(ProjectRoot)\...") does not expand the variable
+in sqlcmd, so the scripts keep the unquoted form.

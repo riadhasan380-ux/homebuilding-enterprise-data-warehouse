@@ -1,0 +1,169 @@
+table Home
+	lineageTag: c3f92447-b2b1-53dd-80bd-cdc0ca1387f9
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02458762-cb0c-5f1c-b8a7-3bb2dc83df74
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeCode
+		dataType: string
+		lineageTag: 6ef4858b-a9f1-5877-a9f1-6d04fe2983cf
+		summarizeBy: none
+		sourceColumn: HomeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityName
+		dataType: string
+		lineageTag: 28e90952-b692-5627-998d-dbe93856dd8e
+		summarizeBy: none
+		sourceColumn: CommunityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: e1eb21d4-3b6d-51d9-847f-ec9211de77ce
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: e728a5f3-c7a6-5ef6-be0e-5caeca651085
+		summarizeBy: none
+		sourceColumn: LotNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreetAddress
+		dataType: string
+		lineageTag: df0b3587-c745-5aa6-a879-29429837b687
+		summarizeBy: none
+		sourceColumn: StreetAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotSizeSqFt
+		dataType: int64
+		formatString: 0
+		lineageTag: 07142398-3e69-5e23-9a40-b71593d19405
+		summarizeBy: none
+		sourceColumn: LotSizeSqFt
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotPremium
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 700c943c-da26-5cac-8361-2459c309a59a
+		summarizeBy: sum
+		sourceColumn: LotPremium
+
+		annotation SummarizationSetBy = Automatic
+
+	column Elevation
+		dataType: string
+		lineageTag: 27720fc9-eb20-5947-b8d8-b81046f3799a
+		summarizeBy: none
+		sourceColumn: Elevation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeType
+		dataType: string
+		lineageTag: 10b3321b-899a-58c9-b340-767842717e86
+		summarizeBy: none
+		sourceColumn: HomeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReleaseDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8e2e8079-3519-5ab4-8229-23c3c683e9f2
+		summarizeBy: none
+		sourceColumn: ReleaseDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ConstructionStartDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a7930c5c-faea-5dd1-a3e3-12b1a9ef731d
+		summarizeBy: none
+		sourceColumn: ConstructionStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PlannedCompletionDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 422becb2-2dcf-5d7a-ac30-950798334d76
+		summarizeBy: none
+		sourceColumn: PlannedCompletionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualCompletionDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 296bd767-5bc8-5981-90c4-aa7af79f6cf4
+		summarizeBy: none
+		sourceColumn: ActualCompletionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ConstructionStatus
+		dataType: string
+		lineageTag: 6723a097-f41f-5565-b2f1-cde5fa0c56b1
+		summarizeBy: none
+		sourceColumn: ConstructionStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentListPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ee2eafd2-0918-5228-b6a2-aadb4f7ebc63
+		summarizeBy: sum
+		sourceColumn: CurrentListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuildDays
+		dataType: int64
+		formatString: 0
+		lineageTag: bc3cb398-9f1f-51c6-a4ed-81a5291094d1
+		summarizeBy: none
+		sourceColumn: BuildDays
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Home = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_Home"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,172 @@
+table 'Inventory Snapshot'
+	lineageTag: 1d9b517e-4e06-5f28-9b6b-3c1aa4a7a90e
+
+	measure 'Homes in Inventory' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			RETURN CALCULATE(SUM('Inventory Snapshot'[HomeCount]), 'Inventory Snapshot'[SnapshotDateKey] = LastSnap)
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 2c01a3e2-f1c2-5d8d-a600-5b617099f5fb
+
+	measure 'Unsold Homes' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			RETURN CALCULATE(SUM('Inventory Snapshot'[HomeCount]), 'Inventory Snapshot'[SnapshotDateKey] = LastSnap, 'Inventory Snapshot'[IsUnsold] = TRUE())
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 9e9f958c-9509-58a8-b0d6-17799b9ef253
+
+	measure 'Unsold Started Homes' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			RETURN CALCULATE(SUM('Inventory Snapshot'[HomeCount]), 'Inventory Snapshot'[SnapshotDateKey] = LastSnap,
+			    'Inventory Status'[InventoryStatus] IN {"Spec - Under Construction", "Spec - Completed"})
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 7febee93-d265-5652-8990-275829e1a472
+
+	measure 'Completed Unsold Specs' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			RETURN CALCULATE(SUM('Inventory Snapshot'[HomeCount]), 'Inventory Snapshot'[SnapshotDateKey] = LastSnap, 'Inventory Snapshot'[IsCompletedUnsold] = TRUE())
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: cd3213ae-4119-59d9-bd69-b475d311e508
+
+	measure 'Aged Specs 90+ Days' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			RETURN CALCULATE(SUM('Inventory Snapshot'[HomeCount]), 'Inventory Snapshot'[SnapshotDateKey] = LastSnap,
+			    'Inventory Snapshot'[IsCompletedUnsold] = TRUE(), 'Inventory Snapshot'[DaysSinceCompletion] > 90)
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 573f112f-aa4f-5622-805b-db6d4ede5816
+
+	measure 'Months of Supply' =
+			VAR LastSnap = MAX('Inventory Snapshot'[SnapshotDateKey])
+			VAR SnapDate = DATE(INT(LastSnap / 10000), MOD(INT(LastSnap / 100), 100), MOD(LastSnap, 100))
+			VAR NetOrders3M = CALCULATE([Net Orders], DATESINPERIOD('Date'[Date], SnapDate, -3, MONTH))
+			RETURN DIVIDE([Unsold Started Homes], NetOrders3M / 3)
+		formatString: 0.0
+		displayFolder: Inventory
+		lineageTag: c6c052e4-85bd-50da-852f-46143136947a
+
+	column SnapshotDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3289bc2c-3706-58c1-8abe-b1e2ae873051
+		summarizeBy: none
+		sourceColumn: SnapshotDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2ad14bee-ec69-55cd-9280-756c3a61fa61
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6acb1a62-c975-5b00-ba10-f9450aac28b8
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e86804e8-9e8d-5aad-904c-b78fa7a74b51
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 175b9854-6084-58b0-97f2-90cc45c36974
+		summarizeBy: none
+		sourceColumn: HomeModelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryStatusKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8123cc2b-22a3-5a79-b5b3-b6c305a25aec
+		summarizeBy: none
+		sourceColumn: InventoryStatusKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c89527d0-b5ec-553f-a1e0-feba62d8adb2
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysInStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: dd89603d-6f79-5564-ad8a-4f93e380d5c3
+		summarizeBy: none
+		sourceColumn: DaysInStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysSinceCompletion
+		dataType: int64
+		formatString: 0
+		lineageTag: b27a1f71-00be-5140-b770-42ab662c1d21
+		summarizeBy: none
+		sourceColumn: DaysSinceCompletion
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsUnsold
+		dataType: boolean
+		lineageTag: fc297aef-a5da-5df2-b57b-1a1da96ded99
+		summarizeBy: none
+		sourceColumn: IsUnsold
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCompletedUnsold
+		dataType: boolean
+		lineageTag: 54c22530-753e-5a4a-95be-ae703dc8f41e
+		summarizeBy: none
+		sourceColumn: IsCompletedUnsold
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: bc04a0a2-692a-5c4f-ad03-8632cb82e4d1
+		summarizeBy: none
+		sourceColumn: HomeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inventory Snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactInventorySnapshot"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

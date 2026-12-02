@@ -1,0 +1,168 @@
+table Payments
+	lineageTag: a37e8449-4769-509c-924a-2861158e6c4f
+
+	measure 'Cash Received' = CALCULATE(SUM(Payments[SignedAmount]), Payments[PaymentStatus] = "Completed")
+		formatString: $#,0
+		displayFolder: Payments
+		lineageTag: 8f2c9825-418f-512f-9795-b0817150c322
+
+	measure 'Scheduled Receivables' = CALCULATE(SUM(Payments[Amount]), Payments[PaymentStatus] = "Scheduled", REMOVEFILTERS('Date'))
+		formatString: $#,0
+		displayFolder: Payments
+		lineageTag: 248e4f69-c496-5f28-9817-ecb5f632b574
+
+	measure 'Overdue Amount' = CALCULATE(SUM(Payments[Amount]), Payments[PaymentStatus] = "Overdue", REMOVEFILTERS('Date'))
+		formatString: $#,0
+		displayFolder: Payments
+		lineageTag: df5b1ea9-b5c8-5993-8f9a-4b26770fdbe0
+
+	column PaymentID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d528c66d-5e74-5003-ad23-2abb9cfb6ff6
+		summarizeBy: none
+		sourceColumn: PaymentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentReference
+		dataType: string
+		lineageTag: 0e605677-ef6f-5823-b90e-8495085e2126
+		summarizeBy: none
+		sourceColumn: PaymentReference
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractNumber
+		dataType: string
+		lineageTag: 0a128bae-b336-5519-afda-3db954e84e83
+		summarizeBy: none
+		sourceColumn: ContractNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 902d75ae-b7ac-506b-a734-e2af46628958
+		summarizeBy: none
+		sourceColumn: SalesID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02db4aea-d995-5f1f-b674-f3e71ef17fe2
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d230eda-6509-5888-881c-19e2655aed7a
+		summarizeBy: none
+		sourceColumn: CommunityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DivisionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd2006e3-8de9-5239-bae8-89a7f7b14d8f
+		summarizeBy: none
+		sourceColumn: DivisionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f177ccc6-7748-5a39-b355-51215c5d312d
+		summarizeBy: none
+		sourceColumn: PaymentTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c633bec-1dd7-5e86-ba2e-6f8010a1203b
+		summarizeBy: none
+		sourceColumn: DueDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25132f7b-038b-5e54-b29f-1489d08b37b3
+		summarizeBy: none
+		sourceColumn: PaymentDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentStatus
+		dataType: string
+		lineageTag: 2e240df7-1831-5510-85aa-a0319b8bae0c
+		summarizeBy: none
+		sourceColumn: PaymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 7cc639c3-e1ba-53ff-ab75-62e2b5f9ea8c
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 82c7d213-86cd-5285-a160-782cb2a68132
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SignedAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 43c982b6-cb69-5a05-8a57-dec59ae68204
+		summarizeBy: sum
+		sourceColumn: SignedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysLate
+		dataType: int64
+		formatString: 0
+		lineageTag: c9d976ed-636c-5108-872f-177b484f5bdc
+		summarizeBy: none
+		sourceColumn: DaysLate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="rpt",Item="vw_FactPayment"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+
