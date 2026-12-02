@@ -1,0 +1,25 @@
+# Power BI Desktop local files (cache and per-user settings)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# SQL Server / SSMS
+*.bak
+*.mdf
+*.ldf
+*.ssmssqlproj
+*.ssmssln
+*.suo
+*.user
+
+# Local-only scripts with machine-specific paths or credentials
+local/
+*.local.sql
+.env
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.vs/
+~$*

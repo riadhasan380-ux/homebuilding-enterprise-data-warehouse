@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Homebuilding_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83d3613c-24fe-5427-8a38-f8bada7a5f8e"
+  }
+}

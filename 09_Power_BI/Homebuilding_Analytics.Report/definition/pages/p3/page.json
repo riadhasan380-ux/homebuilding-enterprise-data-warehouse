@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p3",
+  "displayName": "Pricing & Margin",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "v01",
+      "target": "v09",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v01",
+      "target": "v10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v01",
+      "target": "v12",
+      "type": "NoFilter"
+    }
+  ]
+}
